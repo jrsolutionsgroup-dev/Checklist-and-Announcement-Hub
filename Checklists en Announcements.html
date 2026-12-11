@@ -1,0 +1,983 @@
+<!--
+  ==============================================================================
+  Flight Deck Document Hub (Version 0.9.45)
+  Copyright (c) 2026 JR Solutions Group / JR Sim Solutions. All rights reserved.
+
+  Legal Owner:         JR Solutions Group (Owner: Jeroen R.)
+  Operating Developer: JR Sim Solutions
+  Associated Aliases:  JR_1705, JR1705, The_FlightScene, The Flight Scene,
+                       TheFlightScene (and spelling variations thereof)
+
+  Notice: All names and aliases listed above operate under JR Solutions Group.
+  Unauthorized copying, modification, or redistribution is strictly prohibited.
+  For flight simulation use only.
+  ==============================================================================
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="theme-color" content="#0d1726">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JR Sim Solutions – Checklists &amp; Announcements</title>
+<style>
+:root{--bg:#0d1726;--p1:#132035;--p2:#1a2b45;--ln:#27395a;--tx:#dbe5f3;--mu:#8497b4;--am:#f2b134;--gr:#46d39a;--bl:#5aa9ff;--rd:#ff6b5e;--r:6px;--or:#ff9a3c;--bd:#27395a;--row:#1b2c47;--hov:#17294a;--sel:#16294a;--okbg:#123b34;--dot:#3a5075;--on:#26406b;--spbg:#3a2a12;--spx:#ffb35e;--bgrgb:13,23,38;color-scheme:dark}
+:root[data-theme=black]{--bg:#000;--p1:#0b0b0b;--p2:#151515;--ln:#2a2a2a;--tx:#ececec;--mu:#8c8c8c;--bd:#2a2a2a;--row:#1a1a1a;--hov:#171717;--sel:#1c1c1c;--okbg:#06241b;--dot:#4a4a4a;--on:#242424;--spbg:#2b1c08;--bgrgb:0,0,0}
+:root[data-theme=light]{--bg:#eef2f7;--p1:#ffffff;--p2:#e7edf5;--ln:#cdd7e4;--tx:#15202e;--mu:#58687c;--am:#c27c00;--gr:#12895b;--bl:#1565c0;--rd:#d63a2b;--or:#e07b00;--bd:#cdd7e4;--row:#e3e9f1;--hov:#eef3fa;--sel:#dfe9f8;--okbg:#d9f3e8;--dot:#9aa9bd;--on:#d3e2fa;--spbg:#ffe8c9;--spx:#8a4b00;--bgrgb:238,242,247;color-scheme:light}
+:root[data-theme=light] .btn.grn{color:#fff}:root[data-theme=light] .btn.pri{color:#fff}:root[data-theme=light] .unit{color:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:20px;padding:0 16px;height:52px;background:var(--p1);border-bottom:2px solid var(--am);flex:none}
+.brand{font-weight:700;font-size:16px;letter-spacing:.2px;white-space:nowrap}.brand small{color:var(--mu);font-weight:400;margin-left:8px}
+nav{display:flex;gap:4px;height:100%}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:0 16px;cursor:pointer;color:var(--mu);font-weight:600;margin-bottom:-2px}
+nav button.on{color:var(--tx);border-color:var(--am)}
+.sim{font-size:12px;color:var(--rd);border:1px solid var(--rd);padding:2px 8px;border-radius:3px;white-space:nowrap}
+#app{flex:1;display:flex;min-height:0}
+aside{width:290px;flex:none;background:var(--p1);border-right:1px solid var(--ln);display:flex;flex-direction:column}
+.tb{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-bottom:1px solid var(--ln)}
+.tb .cur{width:100%;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);padding:5px 10px;cursor:pointer}
+.btn:hover{border-color:var(--bl)}.btn.pri{background:var(--am);color:#1a1200;border-color:var(--am);font-weight:600}.btn.dan:hover{border-color:var(--rd);color:var(--rd)}
+.btn:focus-visible,.ti:focus-visible,.row:focus-visible{outline:2px solid var(--bl);outline-offset:1px}
+#tree{overflow:auto;padding:6px 0;flex:1}
+.ti{padding:6px 10px;cursor:pointer;display:flex;gap:7px;align-items:center;border-left:3px solid transparent}
+.ti:hover{background:var(--p2)}.ti.sel{background:var(--sel)}.ti.on{border-color:var(--am);background:var(--p2)}
+.ti .ic{color:var(--am);width:12px;flex:none;text-align:center}.ti.f .ic{color:var(--mu)}
+main{flex:1;overflow:auto;padding:22px 28px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0}
+.mu{color:var(--mu)}.crumb{font-size:12px;color:var(--mu);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:14px;cursor:pointer}
+.card:hover{border-color:var(--am)}.card b{display:block;margin-bottom:2px}.card span{color:var(--mu);font-size:12px}
+.empty{border:1px dashed var(--ln);border-radius:var(--r);padding:26px;color:var(--mu);margin-top:16px}
+.head{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}.head .sp{flex:1}
+.bar{height:8px;background:var(--p2);border-radius:4px;overflow:hidden;min-width:180px}.bar i{display:block;height:100%;background:var(--gr);transition:width .2s}
+.secs{columns:2 340px;column-gap:16px}
+.sec{break-inside:avoid;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);margin:0 0 16px;overflow:hidden}
+.sec h3{margin:0;padding:7px 12px;background:var(--p2);font-size:13px;letter-spacing:.4px;display:flex;justify-content:space-between;border-bottom:1px solid var(--ln)}
+.sec.ok h3{background:var(--okbg);color:var(--gr)}
+.row{display:flex;align-items:baseline;gap:8px;padding:6px 12px;cursor:pointer;font-family:ui-monospace,Consolas,"SF Mono",monospace;font-size:13px;border-bottom:1px solid var(--row);user-select:none}
+.row:last-child{border:0}.row:hover{background:var(--hov)}
+.row.sub{padding-left:34px;font-style:italic}
+.box{width:16px;height:16px;border:2px solid var(--mu);border-radius:3px;flex:none;align-self:center;display:grid;place-items:center}
+.row.d .box{background:var(--gr);border-color:var(--gr)}.row.d .box:after{content:"";width:4px;height:8px;border:solid #06251a;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.dots{flex:1;border-bottom:2px dotted var(--dot);transform:translateY(-3px);min-width:10px}
+.row .b{color:var(--am);font-weight:700;text-align:right}
+.row.d .a,.row.d .dots{opacity:.45}.row.d .b{color:var(--gr)}
+.note{padding:5px 12px;color:var(--bl);font-size:12px;text-align:center;border-bottom:1px solid var(--row)}
+.done{background:var(--okbg);border:1px solid var(--gr);color:var(--gr);padding:10px 14px;border-radius:var(--r);margin-bottom:14px;font-weight:600}
+.ed .bar2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ed input,.ed select,.ed textarea{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+textarea{width:100%;height:calc(100vh - 260px);font:13px/1.5 ui-monospace,Consolas,monospace;resize:none}
+#pv{height:calc(100vh - 260px);overflow:auto}#pv .secs{columns:1}
+.hint{font-size:12px;color:var(--mu);margin:0 0 10px}.hint code{background:var(--p2);padding:1px 5px;border-radius:3px;color:var(--am)}
+body.ofp aside{display:none}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.bar2 input{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px}
+a.btn{text-decoration:none;color:inherit;display:inline-block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 16px}.chips .btn{border:2px solid var(--ln);user-select:none}.chips .btn.g{border-color:var(--gr)}.chips .btn.o{border-color:#ff9a3c}.chips .btn.on{background:var(--on);font-weight:700}
+.btn.grn{background:var(--gr);color:#04241a;border-color:var(--gr);font-weight:700}.btn.grn:disabled{opacity:.6;cursor:wait}.chips small{color:var(--mu);margin-left:6px}
+.sec.sp{border:2px solid #ff9a3c}.sec.sp h3{background:var(--spbg);color:var(--spx)}.sec.sp.ok h3{background:var(--okbg);color:var(--gr)}
+.ck4w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.ck4{background:var(--p1);border:1px solid var(--ln);border-top:3px solid var(--am);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ck4[data-ck=utc]{border-top-color:var(--bl)}.ck4[data-ck=loc]{border-top-color:var(--am)}.ck4[data-ck=dep]{border-top-color:var(--gr)}.ck4[data-ck=arr]{border-top-color:#e57fa8}
+.ck4l{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck4l em{font-style:normal;color:var(--tx)}
+.ck4 b{font:700 30px/1.1 ui-monospace,Consolas,"SF Mono",monospace;color:var(--tx);font-style:normal}.ck4 b i{font-style:normal}.ck4s{font-size:15px;color:var(--mu);font-weight:600}
+.ck4d{font-size:12px;color:var(--mu)}
+@media (max-width:820px){.ck4w{grid-template-columns:repeat(2,minmax(0,1fr))}.ck4 b{font-size:24px}}
+.sppa{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--p1);border:1px solid var(--ln);border-left:4px solid var(--bl);border-radius:var(--r);padding:10px 14px;margin:0 0 14px}.sppa div{display:flex;flex-direction:column;gap:2px}.sppa b{font-size:14px}.sppa span{font-size:12px;color:var(--mu)}.sppa em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--am);text-transform:uppercase}
+.spw{margin-top:12px}.spf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.spf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}.spf input{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:7px 10px;color:var(--tx)}
+.spg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}.spg label{display:flex;gap:6px;align-items:center;font-size:13px;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px;cursor:pointer}
+.spg label.dis{opacity:.6;cursor:default}
+.spc{background:var(--p1);border:1px solid var(--ln);border-left:4px solid var(--am);border-radius:var(--r);margin:0 0 12px;overflow:hidden}
+.spc h3{margin:0;padding:8px 12px;background:var(--p2);font-size:13px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--ln)}.spc h3 .sp{flex:1}
+.spt{margin:0;padding:12px 14px;white-space:pre-wrap;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx)}
+.spf select{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:7px 10px;color:var(--tx)}.spck span:last-child{display:flex;gap:8px;align-items:center;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:7px 10px;color:var(--tx);font-size:13px;cursor:pointer}
+.spe{border-top:1px dashed var(--ln);background:var(--p2)}.spe>.spl{display:block;padding:8px 14px 0;font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--mu);text-transform:uppercase}.spe .spt{padding-top:6px;color:var(--mu)}
+.spx{font:12px/1.4 ui-monospace,Consolas,monospace;color:var(--mu);margin:0 0 10px;white-space:pre-wrap}
+.clx{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+.clnav{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;max-height:calc(100vh - 190px);overflow:auto;padding-right:2px}
+.clb{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:var(--p1);border:1px solid var(--ln);border-left:4px solid var(--ln);border-radius:var(--r);padding:10px 10px 12px;cursor:pointer;color:var(--tx);font:700 12px/1.25 ui-monospace,Consolas,"SF Mono",monospace;letter-spacing:.3px;overflow:hidden}
+.clb:hover{background:var(--hov)}.clb span{color:var(--mu);font-weight:600;flex:none}.clb i{position:absolute;left:0;bottom:0;height:3px;background:var(--gr);transition:width .2s}
+.clb.on{border-color:var(--am);border-left-color:var(--am);background:var(--p2)}.clb.ok{border-left-color:var(--gr)}.clb.ok b{color:var(--gr)}.clb.ok span{color:var(--gr)}
+.clb.sp{border-left-color:#ff9a3c}.clb.sp b{color:var(--spx)}.clb.on.sp{border-color:#ff9a3c}
+.clsep{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--spx);margin:8px 2px 0}
+.clpane .secs{columns:1}.clpane .sec{border-width:2px;margin:0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.clpane .sec h3{padding:12px 16px;font-size:15px;letter-spacing:1.2px;text-transform:uppercase;align-items:center}
+.clpane .row{padding:11px 16px;font-size:15px;gap:10px}.clpane .row .box{width:20px;height:20px}.clpane .note{font-size:13px;padding:8px 16px}
+.clcap{text-align:center;font:700 11px/1 ui-monospace,Consolas,monospace;letter-spacing:2px;color:var(--mu);margin:0 0 8px}
+.clfoot{display:flex;gap:8px;align-items:center;margin-top:12px}.clfoot .sp{flex:1}
+.clok{text-align:center;font:700 14px/1 ui-monospace,Consolas,monospace;letter-spacing:2px;color:var(--gr);background:var(--okbg);border:1px solid var(--gr);border-radius:var(--r);padding:10px;margin-top:12px}
+.clall{display:none}
+@media (max-width:760px){.clx{grid-template-columns:1fr}.clnav{flex-direction:row;position:static;max-height:none;overflow-x:auto;padding-bottom:4px}.clb{flex:none;min-width:150px}.clsep{display:none}}
+@media print{.clx{display:none!important}.clall{display:block!important}}
+.tabs{display:flex;gap:6px;margin:0 0 14px}.tb2{background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);padding:7px 16px;cursor:pointer;color:var(--mu);font-weight:600}
+.tb2.on{color:var(--tx);border-color:var(--am)}.tb2.sp.on{border-color:#ff9a3c;color:var(--spx)}
+.tr{display:flex;gap:6px;padding:5px 12px;font:12px ui-monospace,Consolas,monospace;border-bottom:1px solid var(--row);overflow-x:auto}.tr span{flex:1 0 34px;text-align:center}.tr span:first-child{flex:0 0 76px;text-align:left;color:var(--mu)}
+.sb input,.sb select,.sel{background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px;color:var(--tx);font-size:14px}
+.lgi{height:20px;max-width:44px;object-fit:contain;vertical-align:middle;margin-right:6px;border-radius:3px}.card .lgi{height:28px;max-width:70px}.ti .lgi{margin:0}
+.lgh{height:40px;max-width:120px;object-fit:contain;vertical-align:middle;margin-right:12px}
+.row.ov .box{background:var(--am);border-color:var(--am)}.row.ov .box:after{border:0;width:8px;height:2px;background:#2a1a00;transform:none}.row.ov .b{color:var(--am)}.row.ov .a{text-decoration:line-through}
+.lgbox{width:64px;height:64px;border:2px dashed var(--ln);border-radius:var(--r);background:var(--p1);color:var(--mu);cursor:pointer;display:grid;place-items:center;padding:4px;font-size:12px;flex:none}.lgbox:hover{border-color:var(--am)}.lgbox.has{border-style:solid}.lgbox img{max-width:100%;max-height:100%;object-fit:contain}.fh{display:flex;align-items:center;gap:14px}.inh{opacity:.5}
+.srcbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 6px;padding:8px;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r)}
+.srcb.on{background:var(--on);border-color:var(--am)}.srcb.ext{border:2px solid #ff9a3c;text-decoration:none;color:inherit}.srcb.ext:hover{border-color:#ffb766}
+.sel{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px;color:var(--tx)}
+nav{flex:1;min-width:0}nav button{padding:0 12px}#rfo,#set{white-space:nowrap;flex:none}header{gap:12px}
+@media(max-width:1500px){.brand small{display:none}}@media(max-width:1250px){.sim{display:none}}
+.sec h3 .hr{display:flex;gap:6px;align-items:center}.mini{background:none;border:1px solid var(--ln);border-radius:4px;color:var(--mu);font-size:11px;padding:2px 7px;cursor:pointer}.mini:hover{border-color:var(--am);color:var(--am)}.mini.on{border-color:#ff9a3c;color:#ff9a3c}
+.spb{background:#ff9a3c;color:#2a1700;font-size:10px;font-weight:800;padding:1px 6px;border-radius:9px;letter-spacing:.5px}
+.ti[data-id],.card[data-id]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ghost{position:fixed;z-index:999;pointer-events:none;background:var(--am);color:#1a1200;font-weight:600;padding:5px 12px;border-radius:var(--r);box-shadow:0 4px 14px #0009;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.dragging{cursor:grabbing}.ti.drop,.card.drop{outline:2px dashed var(--gr);outline-offset:-2px;background:var(--okbg)}#tree.drop{outline:2px dashed var(--gr);outline-offset:-2px}
+.hsel{background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);padding:5px 8px;color:var(--tx)}
+.hdr-r{margin-left:auto;display:flex;gap:6px;align-items:center;flex:none}
+.ofb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}.ofb input{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r);padding:6px 10px;color:var(--tx);min-width:220px}
+footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);background:var(--p1);border-top:1px solid var(--ln)}
+@media(max-width:800px){#app{flex-direction:column}aside{width:100%;max-height:38vh}.split{grid-template-columns:1fr}main{padding:16px}.brand small,.sim{display:none}textarea{height:300px}}
+@media print{header,aside,footer,.head .btn{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">JR Sim Solutions <small>Checklists &amp; Announcements</small></div>
+  <nav><button data-sec="cl">Checklists</button><button data-sec="ann">Announcements</button></nav>
+  <div class="hdr-r"><select id="hth" class="hsel" title="Theme"><option value="dark">Dark</option><option value="light">Light</option><option value="black">Black</option></select><select id="hlang" class="hsel" title="Language"></select></div>
+</header>
+<div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
+<footer>By: JR Sim Solutions // Version 0.9.45 · Checklists &amp; Announcements</footer>
+<input type="file" id="file" hidden>
+<script>
+/* ---------- seed checklists (Markdown format, same as the editor) ---------- */
+const A320=`# Airbus A320 CEO/NEO
+## COCKPIT PREPARATION
+- A/C ACCEPTANCE | COMPLETED
+- ACARS | INITIALISED
+- FUEL QUANTITY | BALANCED
+- PAX SIGNS | ON
+- ADIRS | NAV
+- BARO REF | ____ QNH (BOTH)
+## BEFORE START
+- PARKING BRAKE | ON
+- T/O DATA | CONFIRMED
+- WINDOWS | CLOSED
+- PED | FLIGHT MODE
+- DOORS | CLOSED AND ARMED
+- BEACON | ON
+## AFTER START
+- ANTI ICE | AS RQRD
+- ECAM STATUS | CHECKED
+- PITCH TRIM | __.__ % UP/DN SET
+- RUDDER TRIM | NEUTRAL
+## TAXI
+- FLIGHT CONTROLS | CHECKED
+- FLAPS | CONF____
+- FMA | READ AND CHECKED
+- RADAR & PRED W/S | ON
+- ECAM MEMO | T/O NO BLUE
+- EFB | AS RQRD
+## LINE UP
+- CABIN | SECURED FOR T/O
+- T/O RWY | CONFIRMED
+- TCAS | TA/RA
+- PACKS 1 & 2 | AS RQRD
+## RWY or DEPT CHANGE {special}
+- RWY & SID | RWY___, SID____ CHECKED
+- PERF CALCULATIONS | DONE
+- FLAPS SETTINGS | CONF____ SET
+- T/O DATA | CONFIRMED
+- FCU ALT | SET
+- DEPT PROCEDURES | CHECKED AND BRIEFED
+## APPROACH
+- BARO REF | ____ QNH (BOTH)
+- PAX SIGNS | ON
+- MINIMUMS | ____ BARO/DH SET
+- AUTO BRAKE | AS RQRD
+- EFB | AS RQRD
+## LANDING
+- CABIN | SECURED FOR LDG
+- GO AROUND ALT | ____ FT SET
+- ECAM MEMO | LDG NO BLUE
+  - LDG GEAR DOWN
+  - PAX SIGNS ON
+  - CABIN SECURED
+  - SPOILERS ARMED
+  - FLAPS 3 OR FULL CONFIG
+  - RUNWAY CONFIRMED
+## PARKING
+- RADAR & PRED W/S | OFF
+- PARKING BRAKE | ON
+- ENGINES | OFF
+- EXTERNAL LIGHTS | OFF
+- FUEL PUMPS | OFF
+- Y ELEC PUMP | OFF
+- PED | AS RQRD
+## SECURING THE AIRCRAFT
+- ADIRS | OFF
+- OXYGEN | OFF
+- EMER EXIT LIGHTS | OFF
+- EFBs | AS RQRD
+- BATTERIES | OFF
+## SINGLE ENGINE TAXI {special}
+- APU | START
+- ENGINE COOLING TIME | CONSIDER
+> ENGINE 2 OFF
+- Y ELEC PUMP | ON
+> AT PARKING
+- Y ELEC PUMP | OFF
+- ENGINE 2 | SHUTDOWN
+## DE-ICE PROCEDURE {special}
+- ANTI ICE | OFF
+- PACKS | OFF
+- DITCHING | ON
+`;
+const A330=`# Airbus A330 & A340
+## BEFORE START
+- COCKPIT PREPARATION | COMPLETED
+- ACARS | INITIALISED
+- GEAR PINS and COVERS | REMOVED
+- PAX SIGNS | ON/AUTO
+- ADIRS | NAV
+- FUEL QUANTITY | BALANCED
+- T/O DATA | SET
+- BARO REF | ____ QNH (BOTH)
+- WINDOWS/DOORS | CLOSED (BOTH)
+- BEACON | ON
+- THRUST LEVERS | IDLE
+- PARKING BRAKE | AS RQRD
+## AFTER START
+- ANTI ICE | AS RQRD
+- ECAM STATUS | CHECKED
+- PITCH TRIM | __.__ % UP/DN SET
+- RUDDER TRIM | NEUTRAL
+## TAXI
+- FLIGHT CONTROLS | CHECKED
+- FLIGHT INSTRUMENTS | CHECKED
+- BRIEFING | CONFIRMED
+- FLAPS | CONF____
+- T/O DATA | CONFIRMED
+- ECAM MEMO | T/O NO BLUE
+- EFB | AS RQRD
+## LINE UP
+- CABIN | SECURED FOR T/O
+- T/O RWY | CONFIRMED
+- TCAS | TA/RA
+- PACKS 1 & 2 | AS RQRD
+## RWY or DEPT CHANGE {special}
+- RWY & SID | RWY___, SID____ CHECKED
+- PERF CALCULATIONS | DONE
+- FLAPS SETTINGS | CONF____ SET
+- T/O DATA | CONFIRMED
+- FCU ALT | SET
+- DEPT PROCEDURES | CHECKED AND BRIEFED
+## AFTER TAKEOFF / CLIMB
+- LANDING GEAR | UP
+- FLAPS | RET.
+- PACKS | ON
+- BARO REF | ____ QNH (BOTH)
+## APPROACH
+- BRIEFING | CONFIRMED
+- ECAM STATUS | CHECKED
+- PAX SIGNS | ON
+- BARO REF | ____ QNH (BOTH)
+- MINIMUMS | ____ BARO/DH SET
+- AUTO BRAKE | AS RQRD
+- EFB | AS RQRD
+## LANDING
+- CABIN | SECURED FOR LDG
+- GO AROUND ALT | ____ FT SET
+- A/THR | AS RQRD
+- ECAM MEMO | LDG NO BLUE
+  - LDG GEAR DOWN
+  - PAX SIGNS ON
+  - CABIN SECURED
+  - SPOILERS ARMED
+  - FLAPS 3 OR FULL CONFIG
+  - RUNWAY CONFIRMED
+## PARKING
+- APU BLEED | ON
+- ENGINES | OFF
+- PAX SIGNS | OFF/AUTO
+- EXTERNAL LIGHTS | AS RQRD
+- FUEL PUMPS | OFF
+- PARKING BRAKE | ON
+## SECURING THE AIRCRAFT
+- ADIRS | OFF
+- OXYGEN | OFF
+- APU BLEED | OFF
+- EMER EXIT LIGHTS | OFF
+- PAX SIGNS | OFF
+- APU AND BATT | OFF
+## DE-ICE PROCEDURE {special}
+- ANTI ICE | OFF
+- PACKS | OFF
+- DITCHING | ON
+`;
+const NG=`# Boeing 737 Next Gen
+## COCKPIT PREPARATION
+- A/C ACCEPTANCE | COMPLETED
+- ACARS | INITIALISED
+- OXYGEN | TESTED 100%
+- NAV. XFR. & DISP. SW | NORMAL, AUTO
+- WINDOW HEAT | ON
+- PRESS MODE SELECTOR | AUTO
+- FLIGHT INSTRUMENTS | HDG___, ALT___, SET
+- PARKING BRAKE | SET
+- ENGINE START LEVERS | CUTOFF
+## BEFORE START
+- FD DOOR | CLOSED & LOCKED
+- FUEL | ___ KGS/LBS, PUMPS ON
+- PAX SIGNS | ON/AUTO
+- WINDOWS | LOCKED
+- MCP | V2___, HDG___, ALT___, SET
+- TAKEOFF SPEEDS | V1___, VR___, V2___
+- FMC PREFLIGHT | COMPLETED
+- RUDDER & AILERON TRIM | FREE & ZERO
+- TAXI & TAKEOFF BRIEFING | COMPLETED
+- ANTI COLLISION LIGHT | ON
+## BEFORE TAXI
+- GENERATORS | ON
+- PROBE HEAT | OFF or AUTO
+- ANTI ICE | AS RQRD
+- ISOLATION VALVE | AUTO
+- ENGINE START SW | CONT
+- RECALL | CHECKED
+- AUTO BRAKE | RTO
+- ENGINE START LEVERS | IDLE DETENT
+- FLIGHT CONTROLS | CHECKED & FREE
+- GROUND EQUIPMENT | CLEAR
+## BEFORE TAKEOFF
+- FLAPS | ___REQ, ___GRN LIGHT
+- STAB TRIM | ___ UNITS
+- STROBE LIGHTS | AS RQRD
+## RWY or DEPT CHANGE {special}
+- RWY & SID | RWY___, SID____ CHECKED
+- PERF CALCULATIONS | DONE
+- FLAPS | ___REQ, ___GRN LIGHT
+- T/O DATA | CONFIRMED
+- MCP | V2___, HDG___, ALT___, SET
+- DEPT PROCEDURES | CHECKED AND BRIEFED
+## AFTER TAKEOFF
+- ENGINE BLEEDS | ON
+- PACKS | AUTO
+- LANDING GEAR | UP & OFF
+- FLAPS | UP, NO LIGHT
+## DESCENT
+- PRESSURIZATION | LDG ALT___ FT, SET
+- RECALL | CHECKED
+- AUTO BRAKE | ___ AS CALCULATED, SET
+- LANDING DATA | VREF___, MIN___
+- APPROACH BRIEFING | COMPLETED
+## APPROACH
+- ALTIMETERS | ___ HPA/INHG, SET
+- NAV AIDS | RADIOS & COURSE SET
+## LANDING
+- ENGINE START SW | CONT
+- SPEEDBRAKE | ARMED
+- LANDING GEAR | DOWN, 3 GREEN
+- FLAPS | ___SET, GREEN LIGHT
+## SHUTDOWN
+- FUEL PUMPS | OFF
+- PROBE HEAT | OFF or AUTO
+- HYDRAULIC PANEL | SET
+- FLAPS | UP
+- PARKING BRAKE | AS RQRD
+- ENGINE START LEVERS | CUTOFF
+- WEATHER RADAR | OFF
+## SECURING THE AIRCRAFT
+- IRSs | OFF
+- EMER EXIT LIGHTS | OFF
+- WINDOW HEAT | OFF
+- PACKS | OFF
+## COLD WEATHER OPS {special}
+- PROBE HEAT ON IN PREFLT | CHECKED
+- ENG ANTI ICE | ON
+- WING ANTI ICE | AS RQRD
+> WHEN DE-ICE UNAVAILABLE
+- FLAPS CYCLE (0 > 40 > 0) | DONE
+- FLAPS UP DURING TAXI | CHECKED
+- ENGINE RUNUP > 70% N1 FOR 30 SEC | DONE
+`;
+/* The MAX list differs from the NG in only two lines */
+const MAX=NG.replace('Next Gen','MAX').split('| OFF or AUTO').join('| AUTO').replace('UP & OFF','UP');
+const EXTRA=["# Boeing 757 Series Normal Checklist\n## PREFLIGHT\n- A/C ACCEPTANCE | COMPLETED\n- ACARS | INITIALIZED\n- OXYGEN | TESTED 100%\n- PRESS MODE SELECTOR | AUTO\n- FLIGHT INSTRUMENT | TEST\n- PARKING BRAKE | SET\n- FUEL CONTROL SWITCHES | CUTOFF\n- GEAR PIN | REMOVED\n## BEFORE START\n- FUEL | CHECK\n- PAX SIGNS | SET\n- WINDOWS | CLOSED & LOCKED\n- MCP | SET\n- TAKEOFF THRUST | CHECK\n- TAKEOFF SPEEDS | CHECK\n- CDU PREFLIGHT | COMPLETED\n- RUDDER AND AILERON TRIM | SET\n- TAXI AND TAKEOFF BRIEFING | COMPLETED\n- FD DOOR | LOCKED\n- RED ANTI COLLISION LIGHT | ON\n## BEFORE TAXI\n- ANTI ICE | AS RQRD\n- ISOLATION VALVE | OFF\n- RECALL | CHECKED\n- AUTOBRAKE | RTO\n- GROUND EQUIPMENT | CLEAR\n## BEFORE TAKEOFF\n- PACKS | AUTO/OFF\n- FLAPS | SET\n- STAB TRIM | SET UNITS\n- FLIGHT CONTROLS | CHECKED\n- CABIN | SECURED, CALLED\n- EXTERNAL LIGHTS | AS RQRD\n## RWY or DEP CHANGE {special}\n- RWY & SID | RWY SID CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS | REQ, GRN LIGHT\n- T/O DATA | CONFIRMED\n- MCP | V2 HDG ALT, SET\n- DEP PROCEDURES | CHECKED AND BRIEFED\n## AFTER TAKEOFF\n- PACKS | AUTO\n- LANDING GEAR | UP\n- FLAPS | UP\n- EXTERNAL LIGHTS | AS RQRD\n- ALTIMETERS | SET, X-CHECKED\n## DESCENT\n- PRESSURIZATION | LDG ALT FT, SET\n- RECALL | CHECKED\n- AUTO BRAKE | AS CALCULATED, SET\n- LANDING DATA | VREF MIN\n- APPROACH BRIEFING | COMPLETED\n## APPROACH\n- ALTIMETERS | SET, X-CHECKED\n- NAV AIDS | SET\n## LANDING\n- CABIN | SECURED, CALLED\n- SPEEDBRAKE | ARMED\n- LANDING GEAR | DOWN, 3 GREEN\n- FLAPS | SET, GREEN LIGHT\n## SHUTDOWN\n- HYDRAULIC PANEL | SET\n- FUEL PUMPS | SET\n- FLAPS | UP\n- PARKING BRAKE | SET\n- FUEL CONTROL SWITCHES | CUTOFF\n- WEATHER RADAR | OFF\n## SECURING THE AIRCRAFT\n- IRS SELECTORS | OFF\n- EMERGENCY EXIT LTS | OFF\n- WINDOW HEAT | OFF\n- PACKS | OFF\n- EXTERNAL POWER | SET\n- APU SELECTOR | OFF\n- STANDBY POWER | OFF\n- BATTERY | OFF\n- GROUND SERVICE BUS | CHECK\n## FUEL BALANCING (fuel leak) {special}\n- CROSSFEED SWITCHES | ON\n- FUEL PUMPS | OFF\n", "# Embraer E-Jets Normal Checklist\n## POWER UP\n- BATTERIES | ON\n- GPU AVAIL | AS RQRD\n- APU | AS RQRD\n- NAV LIGHT | ON\n- LOGO LIGHT | AS RQRD\n- EMER LIGHT | ARMED\n- FUEL QUANTITY | CHECKED\n- ALTIMETERS | SET\n- TAKEOFF DATA | CONFIRMED\n## START UP\n- PAX SIGNS | ON\n- BEACON | ON\n- ELEC PUMP A | ON\n- ENGINE 1/2 | START\n## AFTER START UP\n- APU | AS RQRD\n- FLAPS | SET\n- TRIM | SET\n- FLIGHT CONTROLS | CHECKED\n- AUTOBRAKE | RTO\n- ANTI ICE | AS RQRD\n## SINGLE ENGINE TAXI {special}\n> TAXI OUT\n- ELEC HYD PUMP 1 | ON\n> AT APPROX 2 MIN FROM T/O\n- SEC ENG START | ACCOMPLISH\n- ELEC HYD PUMP 1 | AUTO\n> TAXI IN\n- APU | AS RQRD\n- ELEC HYD PUMP 1 or 2 | ON\n- START/STOP SEL | STOP\n> AFTER ENGINES SHUTDOWN\n- ELEC HYD PUMP 1 or 2 | AUTO\n## BEFORE TAKEOFF\n- APU | AS RQRD\n- STROBE LIGHT | ON\n- LANDING LIGHT | ON\n- TRANSPONDER | TA/RA\n- T/O CONFIG | CHECKED\n## RWY or DEPT CHANGE {special}\n- RWY & SID | CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | CONF & SET\n- T/O DATA | CONFIRMED\n- FCU ALT | SET\n- DEPT PROCEDURES | CHECKED AND BRIEFED\n## AFTER TAKEOFF\n- LANDING GEAR | UP\n- APU | OFF\n- SLATS/FLAPS | UP\n- ALTIMETERS | STD\n## DESCENT\n- EXTERNAL LIGHTS | SET\n- PAX SIGNS | AS RQRD\n- LANDING DATA | REVIEWED\n- AUTOBRAKE | SET\n- APPROACH BRIEFING | COMPLETE\n- ALTIMETER | SET\n## BEFORE LANDING\n- FLIGHT ATTENDANTS | NOTIFIED\n- LANDING GEAR | DOWN 3 GREEN\n- FLAPS | SET\n- LANDING LIGHT | ON\n## AFTER LANDING\n- EXTERNAL LIGHTS | AS RQRD\n- FLAPS | UP\n- TRIM | 4 UP, CENTERED\n- APU | START\n## SHUTDOWN\n- TRANSPONDER | OFF\n- CHOCKS AND BRAKES | SET\n- ENGINES 1/2 | OFF\n- HYDRAULIC PUMP A | OFF\n## LEAVING THE AIRPLANE\n- PAX SIGNS PANEL | OFF\n- GPU/APU | OFF\n- BATTERY 1 & 2 | OFF\n", "# Fokker F70 & F100\n## PREFLIGHT\n- A/C ACCEPTANCE | COMPLETED\n- ACARS | INITIALISED\n- PARKING BRAKE | SET\n- ENGINES | CUTOFF\n- OFP/LOADSHEET | ON BOARD\n- RE-FUELING | PERFORMED\n- LOCAL QNH | SET & X-CHECKED\n## COCKPIT PREPARATION\n- BATTERIES | ON\n- EXTERNAL POWER | AS RQRD\n- IRSS | NAV\n- FMS | INIT\n- CABIN PRESS & LDG ALT | SET\n- AILERON & RUDDER TRIM | ZERO\n- THRUST LEVERS | IDLE\n- FUEL LEVERS | SHUT\n- SPEED BRAKES | IN\n- FLIGHT CONTROL LOCK | ON\n- ATC FLIGHT NUMBER | SET\n- FUEL QUANTITY | BALANCED\n- NAV INSTRUMENTS | SET\n- T/O DATA | SET\n- TRANSPONDER | SET\n- EFIS/FMP | CHECKED\n## BEFORE START\n- FUEL PUMPS | ON\n- BLEED PRESSURE | CHECKED\n- WINDOW/PROBE HEAT | ON\n- PAX SIGNS | ON\n- DOORS/WINDOWS | CLOSED\n- BEACON | ON\n- CABIN CALL | GIVEN\n## AFTER START\n- APU | AS RQRD\n- START P/B | AS RQRD\n- IGNITION | NORMAL\n- ANTI ICE | AS RQRD\n- STAB TRIM | SET UNITS, CHECKED\n- ALERT LIGHTS | OUT\n## TAXI\n- FLIGHT CONTROL LOCK | OFF\n- FLIGHT CONTROLS | CHECKED & FREE\n- FLAPS | SET AS RQRD\n- AUTO BRAKE | RTO\n- LIFT DUMPERS | ARMED\n- ATS/NAV/PROF | ARMED\n- WX RADAR | AS RQRD\n## RWY or DEPT CHANGE {special}\n- RWY & SID | RWY SID CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | CONF SET\n- T/O DATA | CONFIRMED\n## BEFORE TAKEOFF\n- BRAKE TEMPERATURE | CHECKED\n- T/O CONFIG | CHECKED\n- CABIN SECURED | RECEIVED\n- CABIN CALL | GIVEN\n## CLIMB\n- AT STATION | ALTIMETERS STD & X-CHECKED\n- ECON | AS RQRD\n- FLAPS | IN & CHECKED\n- LDG GEAR | UP & LIGHTS OUT\n## DESCENT\n- PRESSURIZATION | LDG ALT FT SET\n- PAX SIGNS | ON\n- APPROACH BRIEFING | PERFORMED\n## APPROACH\n- ALTIMETERS | SET & X-CHECKED\n- LANDING DATA | SET\n- MINIMUMS | SET\n## BEFORE LANDING\n- GEAR | DOWN & 3 GREEN\n- AUTO BRAKE | AS RQRD\n- FLAPS | AS RQRD\n- LIFT DUMPERS | ARMED\n## AFTER LANDING\n- SPEEDBRAKES | IN\n- FLAPS | UP\n- LIFT DUMPERS | IN\n- FLIGHT CONTROL LOCK | ON\n## TRANSIT PARKING\n- PARKING BRAKE | SET\n- FUEL LEVERS | SHUT\n- RED BEACON LIGHT | OFF\n- PAX SIGNS | AS RQRD\n- CABIN CALL | GIVEN\n- ANTI ICE | OFF\n- FUEL PUMPS | OFF\n- WINDOW/PROBE HEAT | OFF\n## FINAL PARKING\n- AT P/B | OFF\n- IRS | OFF\n- EMER EXIT LIGHTS | OFF\n- WINDOW/PROBE HEAT | OFF\n- EXTERNAL LIGHTS | OFF\n- DU'S/COCKPIT LIGHTS | OFF\n- APU/GPU | OFF\n- BATTERIES | OFF\n", "# Fokker F28\n## PREFLIGHT\n- A/C ACCEPTANCE | COMPLETED\n- ACARS | INITIALISED\n- GPU | AS RQRD\n- EXTERNAL LIGHTS | SET AS RQRD\n- EMER EXIT LIGHTS | ARMED\n- WINDSHIELD HEATING | LOW\n- PAX SIGNS | AS RQRD\n- MASTER RADIOS | ON\n- RADIOS/COMMS | SET\n- THRUST INDEX | SET\n- GENERATORS 1 & 2 | AS RQRD\n- TRU 1 & 2 | ON/IN LINE\n- STARTER MASTER | OFF\n- IGNITION | NORMAL\n- AIR COND TEMP SEL | AUTO\n- BLEED AIR LPs | AUTO\n- BLEED AIR MAINS | ON\n- AIRFOIL ANTI ICE MAINS | OFF/RESET\n- AIRFOIL ANTI ICE SEL | RH NORMAL\n- ENGINE ANTI ICE SEL | OFF\n- FUEL SHUT-OFF VALVES | OPEN\n- FUEL PUMPS | NORMAL\n- TTC SWITCHES | T/OFF\n- FUEL QUANTITY | BALANCED\n- NWS | ON\n- HYDRAULICS | ON\n- TRANSPONDER | SET & STBY\n- ALTIMETERS | SET & X-CHECKED\n- PRESSURIZATION CONTROLLER | SET\n- GENERATOR 3 | OFF\n- APU AIR | OFF\n- APU MAIN | ON\n- AIR COND MAIN (R/L) | R-ON/L-OFF\n- APU | START\n- GENERATOR 3 | ON\n- APU AIR | ON\n- PARKING BRAKE | SET\n- GPU | OFF & DISCONNECTED\n- CHOCKS | REMOVED\n- DOORS/WINDOWS | CLOSED\n- GROUND EQUIPMENT | CLEAR\n- PUSHBACK | CONNECTED\n- ANTI COLLISION LIGHT | ON\n## BEFORE START\n- THRUST LEVERS | DETENT\n- HP FUEL VALVES | SHUT\n- FUEL BOOSTER PUMPS | ON\n- STARTER MASTER | ON\n## AFTER START\n- STARTER MASTER | OFF\n- GENERATOR 3 | OFF\n- APU AIR | OFF\n- AIR CONDITION MAINS | BOTH ON\n- ENGINE ANTI ICE SEL | AUTO/LOW\n- PITOT & VANE HEAT | ON\n## BEFORE TAXI\n- FLAPS | SET\n- TRIM | SET\n- APU | STOP\n- APU MAIN | OFF\n- LIFT DUMPERS | ARMED\n- YAW DAMPING | IN\n- CONTROL LOCK | OFF\n- FLIGHT CONTROLS | CHECKED\n- FLIGHT INSTRUMENTS | CHECKED\n- TAXI LIGHT | ON\n## RWY or PROC CHANGE {special}\n- DEPARTURE INSTRUCTIONS | REVIEWED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | CONF SET\n- T/O DATA | CONFIRMED\n## BEFORE TAKEOFF\n- EXTERNAL LIGHTS | SET\n- CONTROL LOCK OFF | CONFIRMED\n- FLAPS | SET & CHECKED\n## AFTER TAKEOFF\n- LANDING GEAR | UP\n- FLAPS | UP\n- LIFT DUMPERS | IN\n- TTC SWITCHES | CLIMB\n- TAXI LIGHT | OFF\n- ENGINE ANTI ICE | AUTO/ON\n## CLIMB\n- ALTIMETERS | STD & X-CHECKED\n- LANDING LIGHTS | OFF AT 10.000 FT\n- FLARE OUT LIGHTS | OFF AT 10.000 FT\n- PAX SIGNS | AS RQRD\n## DESCENT\n- PRESSURIZATION | SET AT FIELD ELEV.\n- TTC SWITCHES | T/OFF\n- LANDING DATA | BUGS SET\n- LANDING LIGHTS | EXTENDED AT 10.000 FT, ON\n- FLARE OUT LIGHTS | ON AT 10.000 FT\n- PAX SIGNS | ON\n- ALTIMETERS | SET & X-CHECKED\n- M.A.P. | CHECKED & SET\n## BEFORE LANDING\n- LANDING GEAR | DOWN\n- LIFT DUMPERS | ARMED\n- FLAPS | SET\n- GO AROUND ALTITUDE | SET\n## AFTER LANDING\n- TAXI LIGHTS | ON\n- LANDING LIGHTS | OFF\n- FLARE OUT LIGHTS | OFF\n- APU | ON\n- SPEEDBRAKE | IN\n- LIFT DUMPERS | IN\n- FLAPS | UP\n- AIRFOIL ANTI ICE MAINS | OFF\n- ENGINE ANTI ICE SEL | OFF\n- ENGINE ANTI ICING | OFF\n- PITOT & VANE HEAT | OFF\n- WINDSHIELD HEAT | OFF\n- GENERATOR 3 | ON\n- YAW DAMPING | OFF\n- CONTROL LOCK | ON\n## SHUTDOWN\n- PARKING BRAKE | SET\n- HP FUEL VALVE LEVERS | SHUT\n- PAX SIGNS | OFF\n- AIR CONDITION MAINS | OFF\n- GENERATORS 1 & 2 | OFF\n- FUEL BOOSTER PUMPS | OFF\n- ANTI COLLISION LIGHT | OFF\n- TRANSPONDER | OFF/STBY\n", "# McDonnell Douglas MD11\n## COCKPIT PREPARATION\n- COCKPIT PREPARATION | COMPLETED\n- ACARS | INITIALISED\n- EVAC COMMAND | ARM\n- GLARESHIELD | SET/ HPA/INHG\n- NAV EQUIPMENT | CHECKED\n- OXYGEN SYSTEM/MASK | CHECKED/100%\n- IRS | NAV\n- T/O WARNING SYS/GPWS | CHECKED\n- STATUS | CHECKED\n- RUDDER/AIL TRIM | SET\n- FMS | SET\n- FLAP T/O SEL | SET\n## BEFORE START\n- PARKING BRAKE | ON\n- PAX SIGNS | ON\n- DOORS/WINDOWS | CLOSED\n- HYD AUX PUMP 1 | ON\n- TRANSPONDER/BEACON | XPDR/ON\n- ENGINE IGNITION | A or B\n## BEFORE TAXI\n- APU | OFF\n- FLAPS | FLAPS\n- SPOILERS | ARMED\n- AUTO BRAKE | T.O.\n- STAB TRIM | SET, GRN BAND\n- GROUND EQUIPMENT | REMOVED\n- FLIGHT CONTROLS | CHECKED\n## RWY or DEPT CHANGE {special}\n- RWY & SID | RWY SID CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | FLAPS\n- T/O DATA | CONFIRMED\n- FCP ALT | SET\n- DEPT PROCEDURES | CHECKED AND BRIEFED\n## BEFORE TAKEOFF\n- TAKEOFF DATA | CHECKED\n- EAD | CHECKED\n- CABIN | READY\n- EXT LIGHTS | SET\n- RADAR/TRANSPONDER | SET\n## AFTER TAKEOFF\n- GEAR | UP/LIGHTS OFF\n- SPOILERS | DISARMED\n- AUTO BRAKE | OFF\n- FLAPS/SLATS | UP/RETRACTED\n- EAD | CHECKED\n- ALTIMETERS | SET/X-CHECKED\n- SEAT BELT SIGNS | AUTO or ON\n- EXTERIOR LIGHTS | SET\n## DESCENT\n- STATUS | CHECKED\n- LANDING DATA | CHECKED/SET\n- WINDSHIELD ANTI ICE | AS RQRD\n- DESCENT LIMIT | SET\n## APPROACH\n- PREPARE FOR LDG | ANNOUNCED\n- PAX SIGNS | ON\n- MINIMUMS | SET\n- EXTERIOR LIGHTS | SET\n- ALTIMETERS | SET/X-CHECKED\n## LANDING\n- SECURE CABIN | ANNOUNCED\n- GEAR | DOWN/3 GREEN\n- SPOILERS | ARMED\n- AUTO BRAKE | SET\n- ALTIMETERS | SET/X-CHECKED\n- FLAPS | FLAPS\n- EAD | CHECKED\n- FCP | SET\n## TAXI IN\n- SPOILERS | RETRACTED\n- FLAPS/SLATS | UP/RETRACTED\n- RADAR/TRANSPONDER | OFF\n- AUTO BRAKE | OFF\n- STAB TRIM | 3° ANU\n- EXTERIOR LIGHTS | SET\n- APU | AS RQRD\n- TAIL FUEL QUANTITY | CHECKED\n## AFTER PARKING\n- FUEL SWITCHES | OFF\n- TRANSPONDER | STBY\n- PAX SIGNS | OFF\n- EXTERIOR LIGHTS | SET\n- OPEN DOORS | ANNOUNCED\n## LEAVING THE AIRCRAFT\n- IRS | AS RQRD\n- EMER PWR | OFF\n- WINDSHIELD ANTI ICE | OFF\n- STATUS | CHECKED\n- PARKING BRAKE | AS RQRD\n- EMER EXIT LIGHTS | OFF\n- APU | OFF\n- BATTERIES | OFF\n## COLD WEATHER PROCEDURES {special}\n> BEFORE DE-ICE\n- ANTI ICE | AS RQRD\n- AIR SYSTEM | MANUAL\n- PACKS & BLEED AIR | OFF\n> AFTER DE-ICE\n- AIR SYSTEM | AUTO\n- PACKS & BLEED AIR | ON/AS RQRD\n- FLAPS | CYCLE 0 > 50 > T/O SETTING\n- FLIGHT CONTROLS | CHECKED\n> BEFORE TAKEOFF\n- ENGINE RUNUP | 60% N1 FOR 30 SEC\n", "# Lockheed L1011\n## PILOT SYSTEMS\n- A/C ACCEPTANCE | COMPLETED\n- ACARS | INITIALISED\n- FLIGHT DIRECTOR | CHECKED\n- INSTRUMENTS | CHECKED\n- AFCS WARNING & MODE ANNUN | CHECKED\n- RADIOS | CHECKED\n- RADAR | CHECKED\n- GPWS | CHECKED\n## BEFORE START\n- OXYGEN MASKS | TESTED 100%\n- MSU | ALIGN\n- COMPASSES | MAG & SYNC\n- ANTISKID | CHECKED & OFF\n- EMER EXIT LIGHTS & STBY POWER | ARMED\n- PAX SIGNS | AS RQRD\n- AFCS PANEL | SET\n- ANNUNCIATORS | CHECKED\n- ENGINE INSTRUMENTS | CHECKED\n- BRAKE SYSTEM | NORMAL\n- RADIOS & RADAR | SET\n- INS | CHECKED & SET\n- THROTTLE QUADRANT | CHECKED IDLE\n- LANDING GEAR | CONFIRMED DOWN 3 GRN\n- TRIM | ZERO\n- FUEL QUANTITY | CHECKED BALANCED\n- FIRE WARNINGS & OVERHEAT | CHECKED\n- ELECTRICAL PANEL | SET\n- BATTERY SWITCH | ON\n- FUEL PANEL | SET\n- PRESSURIZATION | SET & NORMAL\n## START\n- MSU | NAV\n- ANTI COLLISION LIGHT | ON\n- PARKING BRAKE | SET\n- ELECTRICAL PANEL | SET\n- FUEL PANEL & WEIGHTS | SET & CHECKED\n- APU | MIN MODE\n- PACK FLOW | ONE PACK ON\n## AFTER START\n- ENGINE ANTI ICE | AS RQRD\n- PITOT, ALPHA & WINDSHIELD HEAT | ON\n- START IGNITION | BOTH\n- ANNUNCIATORS | CHECKED\n- HYDRAULIC PANEL | SET\n- ELECTRICAL PANEL | SET\n- FUEL PANEL | SET\n- APU | AS RQRD\n## BEFORE TAKEOFF\n- BRAKE SYSTEM | CHECKED\n- CONTINUOUS IGNITION | AS RQRD\n- FLAPS/SLATS | SET, GRN LIGHT\n- STAB TRIM | SET UNITS\n- FLIGHT CONTROLS | CHECKED\n- FLIGHT & NAV INSTRUMENTS | SET\n- TAKEOFF DATA | CHECKED & SET\n- BRIEFING | CONFIRMED\n- ATM'S | CHECKED AUTO\n- APU | AS RQRD\n- CABIN | INFORMED\n- EXTERNAL LIGHTS | SET\n- ANTISKID | ON\n- ALPHA HEAT OFF LIGHTS | OUT\n- TRANSPONDER | SET & ON\n- PACK FLOW | AS RQRD\n## AFTER TAKEOFF\n- LANDING GEAR | UP & NEUTRAL\n- FLAPS & SLATS | UP & RETRACTED\n- CONTINUOUS IGNITION | AS RQRD\n- CABIN SIGNS | AS RQRD\n- TEMP PROBE HEAT | CHECKED ON\n- HYDRAULIC PANEL | SET\n- FUEL PANEL | SET\n- ECS PANEL | CHECKED\n- APU | OFF\n## DESCENT\n- FLIGHT INSTRUMENTS | CHECKED\n- LANDING DATA | CHECKED & ON\n- ANNUNCIATORS | RECALL\n- BRIEFING | CONFIRMED\n- ECS PANEL | SET\n## APPROACH\n- PAX SIGNS | ON\n- EXTERIOR LIGHTS | AS RQRD\n- ALTIMETERS | SET & CHECKED\n- FLAPS/SLATS | SET\n- RAD/NAV | RADIO\n## LANDING\n- ALTIMETER | SET CONFIRMED\n- LANDING GEAR | DOWN 3 GRN\n- CONTINUOUS IGNITION | AS RQRD\n- CABIN | INFORMED\n- HYDRAULIC PANEL | SET\n- BRAKE SYSTEM & ANTISKID | CHECKED\n- FLAPS | SET\n- DLC/ALPHA | CHECKED\n## AFTER LANDING\n- ANTI ICE | OFF\n- WINDSHIELD HEAT | IDLE\n- AIR DATA SENSOR | OFF\n- CONTINUOUS IGNITION | OFF\n- ANTISKID | OFF\n- EXTERIOR LIGHTS | AS RQRD\n- SPEED BRAKE LEVER | FORWARD\n- FLAPS/SLATS | UP & RETRACTED\n- TRIM | ZERO\n- RADAR & TRANSPONDER | STANDBY\n- ELECTRICAL PANEL | SET\n- ECS STATUS | CHECKED\n- APU | ON\n- BRAKE SYSTEM | CHECKED\n## SHUTDOWN\n- FUEL PANEL | SET & CHECKED\n- ENGINE RUNDOWN | NORMAL\n- PARKING BRAKE | ON\n- STANDBY POWER | OFF/STANDBY\n- EXTERIOR LIGHTS | AS RQRD\n- PAX SIGNS | OFF\n- MAX INDICATOR | RESET\n- ATM'S | OFF\n- HYDRAULIC PANEL | SET\n- BATTERY SWITCH | OFF\n- FUEL PANEL | SET\n- ECS PANEL | CHECKED\n## SECURING THE AIRCRAFT\n- WINDOW HEAT | OFF\n- RADAR | OFF\n- CREW OXYGEN | OFF\n- INTERIOR LIGHTS | DIM/OFF\n", "# Bombardier CRJ\n## COCKPIT PREPARATION\n- COCKPIT PREPARATION | COMPLETED\n- ACARS | INITIALISED\n- OXYGEN MASKS | CHECKED\n- OVERHEAD PANEL | CHECKED\n- FIRE DET/EXT PANEL | CHECKED & TESTED\n- APU | AS RQRD\n- HYDRAULIC PANEL | CHECKED, AUTO, 3A ON\n- ELT SWITCH | ARM/RESET\n- AIR CONDITIONING PANEL | CHECKED\n- ANTI ICE PANEL | AS RQRD\n- WINDSHIELD HEAT | AS RQRD\n- EMER EXIT LIGHTS | ARMED\n- AVIONICS & RADIOS | CHECKED\n- TRIMS | CHECKED\n- YAW DAMPERS | ENGAGED\n- SOURCE SEL PANEL | NORM\n## BEFORE START\n- PARKING BRAKE | SET\n- DOORS | CLOSED & LOCKED\n- APU | AS RQRD\n- PAX SIGNS | ON\n- LDG ELEV | FT SET\n- ALTIMETERS | HPA/INHG SET\n- T/O DATA | SET & CONFIRMED\n- FMS | SET\n- IRS | SET\n- NAVAIDS | SET\n- T/O BRIEFING | PERFORMED\n- BEACON | ON\n## AFTER START\n- GENERATORS | AUTO\n- BLEED VALVES | AUTO\n- PACKS | ON\n- APU | AS RQRD\n- ANTI ICE | AS RQRD\n- N/W STEERING | ARMED\n## TAXI\n- SLATS/FLAPS | SET\n- FLIGHT CONTROLS | CHECKED\n- TRIMS | GREEN & UNITS\n- THRUST REVERSERS | ARMED\n- FLIGHT INSTRUMENTS | CHECKED\n- BRAKE TEMP | CHECKED\n## RWY or DEPT CHANGE {special}\n- RWY & SID | RWY SID CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | SET\n- T/O DATA | CONFIRMED\n- MCP ALT | SET\n- DEPT PROCEDURES | CHECKED AND BRIEFED\n## BEFORE TAKEOFF\n- LIGHTS & STROBES | ON\n- FUEL X-FLOW | MANUAL\n- CONT IGNITION | AS RQRD\n- CABIN | ADVISED\n- TRANSPONDER | TCAS ON, SET\n- RADAR/TERR DISPLAY | AS RQRD\n- CAS | CHECKED\n## CLIMB\n- FUEL X-FLOW | AUTO\n- CONT IGNITION | AS RQRD\n- BLEEDS & APU | SET\n- THRUST REVERSERS | OFF\n- CAS | CHECKED\n## DESCENT\n- LDG ELEV | FT SET\n- FUEL | CHECKED\n- TCAS | SET\n- RADAR | AS RQRD\n- LANDING DATA | SET\n- APPROACH BRIEFING | PERFORMED\n## BEFORE LANDING\n- CABIN | ADVISED\n- PAX SIGNS | ON\n- THRUST REVERSERS | ARMED\n- FLAPS | SET\n- LANDING GEAR | DOWN\n- RUNWAY | CONFIRMED\n## AFTER LANDING\n- APU | AS RQRD\n- TRANSPONDER/RADAR | STBY/OFF\n- FLAPS | UP/ZERO\n- LIGHTS & STROBES | OFF\n- PROBES | OFF\n## SHUTDOWN\n- PARKING BRAKE | SET\n- PAX SIGNS | AS RQRD\n- THRUST LEVERS | SHUT OFF\n- ANTI ICE | OFF\n- FUEL PUMPS | OFF\n- BEACON | OFF\n- N/W STEERING | OFF\n## LEAVING THE AIRCRAFT\n- CHOCKS & BRAKES | IN/OFF\n- IRS | OFF\n- EMER EXIT LIGHTS | OFF\n- ANTI ICE | OFF\n- HYDRAULIC PANEL | OFF\n- EXTERNAL LIGHTS | OFF\n- APU | OFF\n- BATTERY MASTER | OFF\n- COCKPIT LIGHTS | OFF\n## COLD WEATHER OPS {special}\n- FLAPS | UP\n- PACKS | OFF\n- ANTI ICE | OFF\n> IF NO DE-ICING FLUID AVAILABLE\n- WING ANTI ICE | ON IN PRE-FLT\n", "# Avro RJ\n## COCKPIT PREPARATION\n- A/C ACCEPTANCE | COMPLETED\n- ACARS | INITIALISED\n- CIRCUIT BREAKERS | CHECKED IN\n- RADAR | OFF\n- ELECTRIC/GPU/APU | SET\n- PANELS & PEDESTAL | CHECKED\n- OXYGEN VALVE AND PRESSURE | CHECKED\n## CREW AT STATION\n- PINS & COVERS | ON BOARD\n- AIRCRAFT LOG | CHECKED\n- PARKING BRAKE | SET\n- FUEL QUANTITY & FLOW METERS | CHECKED\n- ALTIMETERS | CHECKED\n- PRESSURIZATION | CHECKED\n- IRS | SET\n- FMS | SET\n- FLIGHT GUIDANCE | CHECKED\n- T/O DATA | CHECKED\n- TRIMS | SET\n- T/O BRIEFING | CHECKED\n## BEFORE ENGINE START\n- PAX SIGNS | ON\n- PACKS & APU AIR | OFF\n- BEACON | ON\n- FUEL PANEL | SET\n- DOORS/WINDOWS | CLOSED\n- SLIDES | ARMED\n- TCAS | TA/RA\n## AFTER ENGINE START\n- GENERATORS | ONLINE\n- BRAKE FANS | AUTO\n- HYDRAULICS | ON/AUTO\n- ICE PROTECTION | AS RQRD\n- AIR CONDITION | AS RQRD\n- AUTO-THROTTLE | ARMED\n- FLAPS | SET\n- FLIGHT CONTROLS | CHECKED\n- CLEAR SIGNAL | RECEIVED\n## TAXI CHECK\n- THRUST & T/O DATA | RECHECKED\n- FLAPS & SPEEDS | CHECKED\n- T/O BRIEFING | COMPLETED\n- CONFIG | CHECKED\n- MWS | SET\n- CABIN | SECURED\n## RWY or DEPT CHANGE {special}\n- RWY & SID | RWY SID CHECKED\n- PERF CALCULATIONS | DONE\n- FLAPS SETTINGS | SET\n- T/O DATA | CONFIRMED\n- MCP ALT | SET\n- DEPT PROCEDURES | CHECKED AND BRIEFED\n## SYSTEM CHECK / AFTER TAKEOFF\n- ENG AIR | ON\n- APU AIR | OFF\n- LIGHTS | AS RQRD\n- FLAPS | UP\n- GEAR | UP\n- TRP | CLIMB\n- ALTIMETERS | HPA/INCH SET & X-CHECKED\n## PREPARATION FOR APPROACH\n- FMS | SET\n- ACTUAL FUEL | CHECKED & NOTED\n- LANDING DATA | SET & CHECKED\n- LANDING FLAPS & STEEP APPROACH | AS RQRD\n- PRESSURIZATION | LAND ALT FT SET\n- BRIEFING | COMPLETED\n## AFTER LANDING\n- GUST LOCK/AIRBRAKE | SET/IN\n- RADAR | OFF\n- APU | AS RQRD\n- FLAPS | UP\n## PARKING\n- PARKING BRAKE | SET\n- SLIDES | DISARMED\n- XPDR/TCAS | STBY\n- HYDRAULICS | OFF\n- GENERATORS | OFF/RESET\n- AIR CONDITIONING | AS RQRD\n- ENGINE SHUTDOWN | PERFORMED\n- PAX SIGNS | AS RQRD\n- EXTERNAL LIGHTS | AS RQRD\n- BRAKE FANS | AS RQRD\n- FUEL PUMPS | OFF\n- IGNITION | OFF\n- ICE PROTECTION | AS RQRD\n## LEAVING THE AIRCRAFT\n- EMER EXIT LIGHTS | OFF\n- ELEVATOR TRIM | POS 1\n- AVIONICS | OFF\n- FUEL PUMPS | OFF\n- AIR CONDITIONING | OFF\n- LIGHTS & NOTICES | OFF\n- APU | OFF\n- ELECTRICS | OFF\n## ELEVATOR TRIM SETTING FOR TAKEOFF\n### RJ70\n| CG% SMC | 28 | 31 | 32 | 34 | 36 | 38 | 40 | 42 | 44 |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| **ELEV TRIM** | 4.0 | 4.0 | 3.9 | 3.7 | 3.5 | 3.3 | 3.1 | 2.9 | 2.7 |\n### RJ85\n| CG% SMC | 27 | 28 | 30 | 32 | 34 | 36 | 38 | 40 | 42 | 44 | 46 | 47 |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| **ELEV TRIM** | 4.4 | 4.3 | 4.1 | 3.9 | 3.7 | 3.5 | 3.2 | 3.0 | 2.8 | 2.6 | 2.4 | 2.3 |\n### RJ100\n| CG% SMC | 22.5 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43 | 45 | 47 | 48.5 |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| **ELEV TRIM** | 4.7 | 4.5 | 4.3 | 4.1 | 4.0 | 3.8 | 3.6 | 3.5 | 3.3 | 3.1 | 3.0 | 2.8 | 2.6 | 2.5 |\n"];
+const SEED=[A320,A330,NG,MAX,...EXTRA];
+
+/* ---------- app namespace: every stored item of this EFB starts with NS ---------- */
+const NS='jr-efb';                 /* JR Sim EFB = 'jr-efb' · Condor EFB = 'va-cfg' */
+const MIGRATE_OLD=true;          /* one-time copy of data saved by older versions (jrsim.*) */
+const SK=k=>NS+'.'+k;
+/* ---------- helpers & settings ---------- */
+const K=SK('hub.v1'),SV=3;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10),slug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const title=md=>(md.match(/^#\s+(.*)/m)||[,'Untitled checklist'])[1].trim(),sname=md=>title(md).replace(/\s*Normal Checklist$/i,'');
+let ST={lang:'en',net:'vatsim'};try{Object.assign(ST,JSON.parse(localStorage.getItem(SK('set'))))}catch(e){}
+ST.spk=ST.spk||{};
+document.documentElement.dataset.theme=ST.theme||'dark';
+const saveS=()=>{try{localStorage.setItem(SK('set'),JSON.stringify(ST))}catch(e){}};
+const LANGS=[['en','English'],['nl','Nederlands'],['de','Deutsch'],['fr','Français'],['es','Español'],['pt','Português']];
+document.documentElement.lang=ST.lang;
+
+/* ---------- i18n (English key ¦ nl ¦ de ¦ fr ¦ es ¦ pt) ---------- */
+const LI={nl:0,de:1,fr:2,es:3,pt:4},D={};
+`Checklists¦Checklists¦Checklisten¦Check-lists¦Listas de comprobación¦Checklists
+Weather¦Weer¦Wetter¦Météo¦Clima¦Meteorologia
++ Folder¦+ Map¦+ Ordner¦+ Dossier¦+ Carpeta¦+ Pasta
+Upload¦Uploaden¦Hochladen¦Téléverser¦Subir¦Carregar
+Delete¦Verwijderen¦Löschen¦Supprimer¦Eliminar¦Excluir
+No folder selected¦Geen map geselecteerd¦Kein Ordner ausgewählt¦Aucun dossier sélectionné¦Ninguna carpeta seleccionada¦Nenhuma pasta selecionada
+No folders yet. Click “+ Folder”.¦Nog geen mappen. Klik op “+ Map”.¦Noch keine Ordner. Klicke auf „+ Ordner“.¦Aucun dossier. Cliquez sur « + Dossier ».¦Aún no hay carpetas. Haz clic en «+ Carpeta».¦Ainda não há pastas. Clique em “+ Pasta”.
+Select a checklist to tick off its items, or create your own in the editor.¦Kies een checklist om items af te vinken, of maak er zelf een in de editor.¦Wähle eine Checkliste zum Abhaken oder erstelle im Editor eine eigene.¦Choisissez une checklist pour cocher ses éléments, ou créez la vôtre dans l'éditeur.¦Elige una lista para marcar sus elementos o crea la tuya en el editor.¦Escolha uma checklist para marcar os itens ou crie a sua no editor.
+This folder is empty. Use “+ Folder” to create a subfolder or “Upload” to add a file.¦Deze map is leeg. Gebruik “+ Map” voor een submap of “Uploaden” om een bestand toe te voegen.¦Dieser Ordner ist leer. Nutze „+ Ordner“ für einen Unterordner oder „Hochladen“ für eine Datei.¦Ce dossier est vide. Utilisez « + Dossier » pour créer un sous-dossier ou « Téléverser » pour ajouter un fichier.¦Esta carpeta está vacía. Usa «+ Carpeta» para crear una subcarpeta o «Subir» para añadir un archivo.¦Esta pasta está vazia. Use “+ Pasta” para criar uma subpasta ou “Carregar” para adicionar um arquivo.
+Interactive checklist¦Interactieve checklist¦Interaktive Checkliste¦Checklist interactive¦Lista interactiva¦Checklist interativa
+Reset¦Resetten¦Zurücksetzen¦Réinitialiser¦Restablecer¦Redefinir
+Edit¦Bewerken¦Bearbeiten¦Modifier¦Editar¦Editar
+Export .md¦Exporteer .md¦.md exportieren¦Exporter .md¦Exportar .md¦Exportar .md
+Print¦Afdrukken¦Drucken¦Imprimer¦Imprimir¦Imprimir
+All items checked.¦Alle items afgevinkt.¦Alle Punkte abgehakt.¦Tous les éléments sont cochés.¦Todos los elementos marcados.¦Todos os itens marcados.
+Normal¦Normaal¦Normal¦Normal¦Normal¦Normal
+Special Procedures¦Speciale procedures¦Spezialverfahren¦Procédures spéciales¦Procedimientos especiales¦Procedimentos especiais
+Edit checklist¦Checklist bewerken¦Checkliste bearbeiten¦Modifier la checklist¦Editar lista¦Editar checklist
+Checklist editor¦Checklist-editor¦Checklisten-Editor¦Éditeur de checklist¦Editor de listas¦Editor de checklist
+Two spaces + - for a sub-item. Mark a section with {special} to show it in the Special Procedures tab with an orange border. Upload a .md file or type directly.¦Twee spaties + - voor een sub-item. Markeer een sectie met {special} om hem in het tabblad Speciale procedures te tonen met een oranje rand. Upload een .md-bestand of typ direct.¦Zwei Leerzeichen + - für ein Unterelement. Markiere einen Abschnitt mit {special}, um ihn im Tab Spezialverfahren mit orangefarbenem Rahmen anzuzeigen. Lade eine .md-Datei hoch oder tippe direkt.¦Deux espaces + - pour un sous-élément. Marquez une section avec {special} pour l'afficher dans l'onglet Procédures spéciales avec une bordure orange. Téléversez un fichier .md ou saisissez directement.¦Dos espacios + - para un subelemento. Marca una sección con {special} para mostrarla en la pestaña Procedimientos especiales con borde naranja. Sube un archivo .md o escribe directamente.¦Dois espaços + - para um subitem. Marque uma seção com {special} para exibi-la na aba Procedimentos especiais com borda laranja. Carregue um arquivo .md ou digite diretamente.
+Upload .md¦.md uploaden¦.md hochladen¦Téléverser .md¦Subir .md¦Carregar .md
+Save¦Opslaan¦Speichern¦Enregistrer¦Guardar¦Salvar
+Cancel¦Annuleren¦Abbrechen¦Annuler¦Cancelar¦Cancelar
+Select folder…¦Kies map…¦Ordner wählen…¦Choisir un dossier…¦Elegir carpeta…¦Escolher pasta…
+Name (empty = title from file)¦Naam (leeg = titel uit bestand)¦Name (leer = Titel aus Datei)¦Nom (vide = titre du fichier)¦Nombre (vacío = título del archivo)¦Nome (vazio = título do arquivo)
+A preview appears here once you add items.¦Een voorbeeld verschijnt hier zodra je items toevoegt.¦Eine Vorschau erscheint hier, sobald du Punkte hinzufügst.¦Un aperçu apparaîtra ici dès que vous ajoutez des éléments.¦Aquí aparecerá una vista previa cuando añadas elementos.¦Uma prévia aparecerá aqui quando você adicionar itens.
+SimBrief Pilot ID or username¦SimBrief Pilot ID of gebruikersnaam¦SimBrief-Pilot-ID oder Benutzername¦Pilot ID ou nom d'utilisateur SimBrief¦Pilot ID o usuario de SimBrief¦Pilot ID ou usuário do SimBrief
+Fetch¦Ophalen¦Abrufen¦Récupérer¦Obtener¦Obter
+Create new OFP¦Nieuwe OFP maken¦Neuen OFP erstellen¦Créer un nouvel OFP¦Crear nuevo OFP¦Criar novo OFP
+Flight¦Vlucht¦Flug¦Vol¦Vuelo¦Voo
+Add¦Toevoegen¦Hinzufügen¦Ajouter¦Añadir¦Adicionar
+Language¦Taal¦Sprache¦Langue¦Idioma¦Idioma
+Data¦Gegevens¦Daten¦Données¦Datos¦Dados
+{0} of {1} items checked ({2}%)¦{0} van {1} items afgevinkt ({2}%)¦{0} von {1} Punkten abgehakt ({2}%)¦{0} sur {1} éléments cochés ({2}%)¦{0} de {1} elementos marcados ({2}%)¦{0} de {1} itens marcados ({2}%)
+{0} items¦{0} items¦{0} Einträge¦{0} éléments¦{0} elementos¦{0} itens
+Last fetched: {0}¦Laatst opgehaald: {0}¦Zuletzt abgerufen: {0}¦Dernière récupération : {0}¦Última obtención: {0}¦Última obtenção: {0}
+Fetching…¦Bezig met ophalen…¦Wird abgerufen…¦Récupération…¦Obteniendo…¦Obtendo…
+Your last saved OFP remains visible.¦Je laatst opgeslagen OFP blijft zichtbaar.¦Dein zuletzt gespeicherter OFP bleibt sichtbar.¦Votre dernier OFP enregistré reste visible.¦Tu último OFP guardado sigue visible.¦Seu último OFP salvo continua visível.
+Delete "{0}" and everything inside it? This cannot be undone.¦"{0}" en alles daarin verwijderen? Dit kan niet ongedaan worden gemaakt.¦„{0}“ und alles darin löschen? Dies kann nicht rückgängig gemacht werden.¦Supprimer « {0} » et tout son contenu ? Cette action est irréversible.¦¿Eliminar «{0}» y todo su contenido? No se puede deshacer.¦Excluir "{0}" e tudo dentro dele? Isso não pode ser desfeito.
+Clear all checkmarks of this checklist?¦Alle vinkjes van deze checklist wissen?¦Alle Häkchen dieser Checkliste löschen?¦Effacer toutes les coches de cette checklist ?¦¿Borrar todas las marcas de esta lista?¦Limpar todas as marcações desta checklist?
+Select General or Airline Specific first.¦Kies eerst General of Airline Specific.¦Wähle zuerst General oder Airline Specific.¦Sélectionnez d'abord General ou Airline Specific.¦Selecciona primero General o Airline Specific.¦Selecione primeiro General ou Airline Specific.
+Folder name (e.g. aircraft, airline or topic):¦Naam van de map (bijv. vliegtuig, airline of onderwerp):¦Ordnername (z. B. Flugzeug, Airline oder Thema):¦Nom du dossier (p. ex. appareil, compagnie ou sujet) :¦Nombre de la carpeta (p. ej. aeronave, aerolínea o tema):¦Nome da pasta (ex.: aeronave, companhia ou assunto):
+Select a folder (General or an airline) first to place the checklist in.¦Kies eerst een map (General of een airline) om de checklist in te plaatsen.¦Wähle zuerst einen Ordner (General oder eine Airline) für die Checkliste.¦Sélectionnez d'abord un dossier (General ou une compagnie) pour y placer la checklist.¦Selecciona primero una carpeta (General o una aerolínea) para la lista.¦Selecione primeiro uma pasta (General ou uma companhia) para a checklist.
+Saving failed: browser storage is full or blocked.¦Opslaan mislukt: browseropslag is vol of geblokkeerd.¦Speichern fehlgeschlagen: Browser-Speicher ist voll oder blockiert.¦Échec de l'enregistrement : stockage du navigateur plein ou bloqué.¦Error al guardar: el almacenamiento del navegador está lleno o bloqueado.¦Falha ao salvar: armazenamento do navegador cheio ou bloqueado.
+Select a folder to save the checklist in.¦Kies een map waarin de checklist moet komen.¦Wähle einen Ordner zum Speichern der Checkliste.¦Choisissez un dossier pour enregistrer la checklist.¦Elige una carpeta para guardar la lista.¦Escolha uma pasta para salvar a checklist.
+The checklist has no items yet. Use lines like "- ITEM | RESPONSE".¦De checklist bevat nog geen items. Gebruik regels als "- ITEM | RESPONSE".¦Die Checkliste enthält noch keine Punkte. Nutze Zeilen wie "- ITEM | RESPONSE".¦La checklist ne contient pas encore d'éléments. Utilisez des lignes comme "- ITEM | RESPONSE".¦La lista aún no tiene elementos. Usa líneas como "- ITEM | RESPONSE".¦A checklist ainda não tem itens. Use linhas como "- ITEM | RESPONSE".
+Hours¦Uren¦Stunden¦Heures¦Horas¦Horas
+Airlines¦Airlines¦Airlines¦Compagnies¦Aerolíneas¦Companhias
+Theme¦Thema¦Design¦Thème¦Tema¦Tema
+Dark¦Donker¦Dunkel¦Sombre¦Oscuro¦Escuro
+Light¦Licht¦Hell¦Clair¦Claro¦Claro
+Black¦Zwart¦Schwarz¦Noir¦Negro¦Preto
+flights¦vluchten¦Flüge¦vols¦vuelos¦voos
+Edit¦Bewerken¦Bearbeiten¦Modifier¦Editar¦Editar
+Log¦Logboek¦Protokoll¦Journal¦Registro¦Registro
+All¦Alles¦Alle¦Tout¦Todo¦Tudo
+Copy¦Kopiëren¦Kopieren¦Copier¦Copiar¦Copiar
+Copied ✓¦Gekopieerd ✓¦Kopiert ✓¦Copié ✓¦Copiado ✓¦Copiado ✓
+Destination¦Bestemming¦Ziel¦Destination¦Destino¦Destino
+Local¦Lokaal¦Lokal¦Local¦Local¦Local
+Temperature¦Temperatuur¦Temperatur¦Température¦Temperatura¦Temperatura
+Create¦Aanmaken¦Erstellen¦Créer¦Crear¦Criar
+Image¦Afbeelding¦Bild¦Image¦Imagen¦Imagem
+Pilot speech¦Pilot speech¦Pilotenansage¦Annonce pilote¦Anuncio del piloto¦Anúncio do piloto
+Captain announcements generated from your OFP and the destination weather. English is always included; Dutch, German and French depend on the airline.¦Omroepen van de gezagvoerder, gegenereerd uit je OFP en het weer op de bestemming. Engels staat er altijd bij; Nederlands, Duits en Frans hangen af van de maatschappij.¦Kapitänsansagen aus deinem OFP und dem Wetter am Zielort. Englisch ist immer dabei; Niederländisch, Deutsch und Französisch hängen von der Airline ab.¦Annonces du commandant générées à partir de votre OFP et de la météo à destination. L’anglais est toujours inclus ; néerlandais, allemand et français dépendent de la compagnie.¦Anuncios del comandante generados a partir de tu OFP y el tiempo en destino. El inglés siempre se incluye; neerlandés, alemán y francés dependen de la aerolínea.¦Anúncios do comandante gerados a partir do seu OFP e do tempo no destino. O inglês está sempre incluído; holandês, alemão e francês dependem da companhia.
+Captain name¦Naam gezagvoerder¦Name des Kapitäns¦Nom du commandant¦Nombre del comandante¦Nome do comandante
+Airline name¦Naam maatschappij¦Name der Airline¦Nom de la compagnie¦Nombre de la aerolínea¦Nome da companhia
+Departure name ({0})¦Naam vertrek ({0})¦Name Abflug ({0})¦Nom du départ ({0})¦Nombre de salida ({0})¦Nome da partida ({0})
+Destination name ({0})¦Naam bestemming ({0})¦Name Ziel ({0})¦Nom de la destination ({0})¦Nombre del destino ({0})¦Nome do destino ({0})
+Languages by airline¦Talen volgens maatschappij¦Sprachen nach Airline¦Langues selon la compagnie¦Idiomas según la aerolínea¦Idiomas pela companhia
+Airline {0} is not in the list: only English. Untick “Languages by airline” to choose yourself.¦Maatschappij {0} staat niet in de lijst: alleen Engels. Vink “Talen volgens maatschappij” uit om zelf te kiezen.¦Airline {0} ist nicht in der Liste: nur Englisch. Deaktiviere „Sprachen nach Airline“, um selbst zu wählen.¦La compagnie {0} n’est pas dans la liste : anglais uniquement. Décochez « Langues selon la compagnie » pour choisir vous-même.¦La aerolínea {0} no está en la lista: solo inglés. Desmarca «Idiomas según la aerolínea» para elegir tú.¦A companhia {0} não está na lista: só inglês. Desmarque “Idiomas pela companhia” para escolher.
+Refresh weather¦Weer verversen¦Wetter aktualisieren¦Actualiser la météo¦Actualizar tiempo¦Atualizar tempo
+🔊 Read aloud¦🔊 Voorlezen¦🔊 Vorlesen¦🔊 Lire à voix haute¦🔊 Leer en voz alta¦🔊 Ler em voz alta
+Read aloud is not supported in this browser.¦Voorlezen wordt niet ondersteund in deze browser.¦Vorlesen wird von diesem Browser nicht unterstützt.¦La lecture à voix haute n’est pas prise en charge par ce navigateur.¦Este navegador no admite la lectura en voz alta.¦Este navegador não suporta leitura em voz alta.
+No METAR for {0} yet. The speech is generated without weather.¦Nog geen METAR voor {0}. De speech wordt zonder weer gemaakt.¦Noch kein METAR für {0}. Die Ansage wird ohne Wetter erstellt.¦Pas encore de METAR pour {0}. L’annonce est générée sans météo.¦Aún no hay METAR para {0}. El anuncio se genera sin tiempo.¦Ainda sem METAR para {0}. O anúncio é gerado sem tempo.
+{0} unavailable¦{0} niet beschikbaar¦{0} nicht verfügbar¦{0} indisponible¦{0} no disponible¦{0} indisponível
+Boarding¦Boarding¦Boarding¦Embarquement¦Embarque¦Embarque
+Mid cruise¦Halverwege kruisvlucht¦Reiseflug¦Mi-croisière¦Mitad del crucero¦Meio do cruzeiro
+Descent¦Daling¦Sinkflug¦Descente¦Descenso¦Descida
+Changes (weather)¦Wijzigingen (weer)¦Änderungen (Wetter)¦Changements (météo)¦Cambios (tiempo)¦Mudanças (tempo)
+Deboarding¦Uitstappen¦Aussteigen¦Débarquement¦Desembarque¦Desembarque
+Copy + English¦Kopieer + Engels¦Kopieren + Englisch¦Copier + anglais¦Copiar + inglés¦Copiar + inglês
+Weather change detected: {0} → {1}¦Weerswijziging gevonden: {0} → {1}¦Wetteränderung erkannt: {0} → {1}¦Changement météo détecté : {0} → {1}¦Cambio de tiempo detectado: {0} → {1}¦Mudança de tempo detectada: {0} → {1}
+No weather change compared with the OFP yet. Use “Refresh weather” to check again.¦Nog geen weerswijziging ten opzichte van de OFP. Klik op “Refresh weather” om opnieuw te kijken.¦Noch keine Wetteränderung gegenüber dem OFP. Mit „Refresh weather“ erneut prüfen.¦Pas encore de changement météo par rapport à l’OFP. Utilisez « Refresh weather » pour revérifier.¦Aún no hay cambio de tiempo respecto al OFP. Usa «Refresh weather» para comprobarlo.¦Ainda sem mudança de tempo em relação ao OFP. Use “Refresh weather” para verificar.
+No newer weather than the OFP yet. Use “Refresh weather” to fetch the live METAR.¦Nog geen nieuwer weer dan de OFP. Klik op “Refresh weather” om de live METAR op te halen.¦Noch kein neueres Wetter als im OFP. Mit „Refresh weather“ das Live-METAR laden.¦Pas de météo plus récente que l’OFP. Utilisez « Refresh weather » pour charger le METAR en direct.¦Aún no hay tiempo más reciente que el OFP. Usa «Refresh weather» para cargar el METAR en vivo.¦Ainda sem tempo mais recente que o OFP. Use “Refresh weather” para carregar o METAR ao vivo.
+Departure delay¦Vertraging vertrek¦Abflugverspätung¦Retard au départ¦Retraso de salida¦Atraso na partida
+Taxi¦Taxiën¦Rollen¦Roulage¦Rodaje¦Táxi
+Go-around¦Doorstart¦Durchstarten¦Remise des gaz¦Motor y al aire¦Arremetida
+De-icing¦De-icing¦Enteisung¦Dégivrage¦Deshielo¦Degelo
+Announce de-icing¦De-icing aankondigen¦Enteisung ankündigen¦Annoncer le dégivrage¦Anunciar deshielo¦Anunciar degelo
+De-icing time (min)¦Duur de-icing (min)¦Dauer Enteisung (Min.)¦Durée du dégivrage (min)¦Duración del deshielo (min)¦Duração do degelo (min)
+Taxi time (min)¦Taxitijd (min)¦Rollzeit (Min.)¦Temps de roulage (min)¦Tiempo de rodaje (min)¦Tempo de táxi (min)
+Number for departure¦Nummer voor vertrek¦Nummer für den Start¦Numéro au décollage¦Número para despegar¦Número para decolagem
+Reason¦Reden¦Grund¦Raison¦Motivo¦Motivo
+Delay (min)¦Vertraging (min)¦Verspätung (Min.)¦Retard (min)¦Retraso (min)¦Atraso (min)
+Time to landing (min)¦Tijd tot landing (min)¦Zeit bis zur Landung (Min.)¦Temps avant atterrissage (min)¦Tiempo hasta el aterrizaje (min)¦Tempo até o pouso (min)
+De-icing may be needed at {0}: {1}°C, {2}.¦Mogelijk is de-icing nodig op {0}: {1}°C, {2}.¦Enteisung in {0} eventuell nötig: {1}°C, {2}.¦Dégivrage peut-être nécessaire à {0} : {1}°C, {2}.¦Puede ser necesario deshielo en {0}: {1}°C, {2}.¦Pode ser necessário degelo em {0}: {1}°C, {2}.
+Hot weather¦Warm weer¦Hitze¦Forte chaleur¦Calor¦Calor
+Cold weather¦Koud weer¦Kälte¦Grand froid¦Frío¦Frio
+Local (your time)¦Lokaal (jouw tijd)¦Lokal (deine Zeit)¦Local (votre heure)¦Local (tu hora)¦Local (sua hora)
+Local time at departure¦Lokale tijd vertrek¦Ortszeit Abflug¦Heure locale au départ¦Hora local de salida¦Hora local de partida
+Local time at arrival¦Lokale tijd aankomst¦Ortszeit Ankunft¦Heure locale à l’arrivée¦Hora local de llegada¦Hora local de chegada
+Load an OFP first¦Laad eerst een OFP¦Zuerst ein OFP laden¦Chargez d’abord un OFP¦Carga primero un OFP¦Carregue um OFP primeiro
+Missed slot¦Slot gemist¦Slot verpasst¦Créneau manqué¦Slot perdido¦Slot perdido
+Hot weather (departure)¦Warm weer (vertrek)¦Hitze (Abflug)¦Forte chaleur (départ)¦Calor (salida)¦Calor (partida)
+Cold weather (departure)¦Koud weer (vertrek)¦Kälte (Abflug)¦Grand froid (départ)¦Frío (salida)¦Frio (partida)
+Hot weather (arrival)¦Warm weer (aankomst)¦Hitze (Ankunft)¦Forte chaleur (arrivée)¦Calor (llegada)¦Calor (chegada)
+Cold weather (arrival)¦Koud weer (aankomst)¦Kälte (Ankunft)¦Grand froid (arrivée)¦Frío (llegada)¦Frio (chegada)
+Hot at {0}: tick “Hot weather”.¦Warm op {0}: vink “Hot weather” aan.¦Heiß in {0}: „Hot weather“ ankreuzen.¦Chaud à {0} : cochez « Hot weather ».¦Calor en {0}: marca «Hot weather».¦Quente em {0}: marque “Hot weather”.
+Cold at {0}: tick “Cold weather”.¦Koud op {0}: vink “Cold weather” aan.¦Kalt in {0}: „Cold weather“ ankreuzen.¦Froid à {0} : cochez « Cold weather ».¦Frío en {0}: marca «Cold weather».¦Frio em {0}: marque “Cold weather”.
+New slot time¦Nieuwe slottijd¦Neue Slotzeit¦Nouveau créneau¦Nueva hora de slot¦Novo horário de slot
+Slot time entered in¦Slottijd ingevoerd in¦Slotzeit eingegeben in¦Créneau saisi en¦Hora de slot en¦Horário do slot em
+Reason (optional)¦Reden (optioneel)¦Grund (optional)¦Raison (facultatif)¦Motivo (opcional)¦Motivo (opcional)
+Departure time, local ({0})¦Vertrektijd, lokaal ({0})¦Abflugzeit, lokal ({0})¦Heure de départ, locale ({0})¦Hora de salida, local ({0})¦Hora de partida, local ({0})
+Arrival time, local ({0})¦Aankomsttijd, lokaal ({0})¦Ankunftszeit, lokal ({0})¦Heure d’arrivée, locale ({0})¦Hora de llegada, local ({0})¦Hora de chegada, local ({0})
+From OFP: departure {0} local ({1}) · arrival {2} local ({3}). Change the times above to override them.¦Uit OFP: vertrek {0} lokaal ({1}) · aankomst {2} lokaal ({3}). Pas de tijden hierboven aan om ze te overschrijven.¦Aus OFP: Abflug {0} lokal ({1}) · Ankunft {2} lokal ({3}). Ändere die Zeiten oben, um sie zu überschreiben.¦Depuis l’OFP : départ {0} local ({1}) · arrivée {2} local ({3}). Modifiez les heures ci-dessus pour les remplacer.¦Del OFP: salida {0} local ({1}) · llegada {2} local ({3}). Cambia las horas de arriba para sustituirlas.¦Do OFP: partida {0} local ({1}) · chegada {2} local ({3}). Altere os horários acima para substituí-los.
+no time zone in OFP, UTC used¦geen tijdzone in OFP, UTC gebruikt¦keine Zeitzone im OFP, UTC verwendet¦pas de fuseau dans l’OFP, UTC utilisé¦sin zona horaria en el OFP, se usa UTC¦sem fuso no OFP, UTC usado
+Speak these announcements through the cabin speakers with your own microphone (MSFS add-on).¦Spreek deze announcements via de cabinespeakers om met je eigen microfoon (MSFS-add-on).¦Sprich diese Ansagen mit deinem eigenen Mikrofon über die Kabinenlautsprecher (MSFS-Add-on).¦Diffusez ces annonces dans les haut-parleurs de la cabine avec votre propre micro (add-on MSFS).¦Haz estos anuncios por los altavoces de cabina con tu propio micrófono (add-on de MSFS).¦Faça estes anúncios pelos alto-falantes da cabine com seu próprio microfone (add-on MSFS).
+Only for the Fenix A320 series¦Alleen voor de Fenix A320-serie¦Nur für die Fenix-A320-Serie¦Uniquement pour la série Fenix A320¦Solo para la serie Fenix A320¦Apenas para a série Fenix A320
+Open on flightsim.to ↗¦Openen op flightsim.to ↗¦Auf flightsim.to öffnen ↗¦Ouvrir sur flightsim.to ↗¦Abrir en flightsim.to ↗¦Abrir no flightsim.to ↗
+Skip this section? All open items will be marked as overridden.¦Deze sectie overslaan? Alle openstaande items worden als overschreven gemarkeerd.¦Diesen Abschnitt überspringen? Alle offenen Punkte werden als übersteuert markiert.¦Ignorer cette section ? Tous les points ouverts seront marqués comme contournés.¦¿Omitir esta sección? Todos los puntos abiertos se marcarán como omitidos.¦Pular esta seção? Todos os itens abertos serão marcados como ignorados.
+Skip¦Overslaan¦Überspringen¦Ignorer¦Omitir¦Pular
+★ Special¦★ Speciaal¦★ Spezial¦★ Spécial¦★ Especial¦★ Especial
+SPECIAL¦SPECIAAL¦SPEZIAL¦SPÉCIAL¦ESPECIAL¦ESPECIAL
+Could not read this image.¦Kan deze afbeelding niet lezen.¦Dieses Bild konnte nicht gelesen werden.¦Impossible de lire cette image.¦No se pudo leer esta imagen.¦Não foi possível ler esta imagem.
+Skip checklist¦Checklist overslaan¦Checkliste überspringen¦Ignorer la checklist¦Omitir lista¦Pular checklist
+Skip this checklist? All open items will be marked as overridden.¦Deze checklist overslaan? Alle openstaande items worden als overschreven gemarkeerd.¦Diese Checkliste überspringen? Alle offenen Punkte werden als übersteuert markiert.¦Ignorer cette checklist ? Tous les points ouverts seront marqués comme contournés.¦¿Omitir esta lista? Todos los puntos abiertos se marcarán como omitidos.¦Pular esta checklist? Todos os itens abertos serão marcados como ignorados.
+overridden¦overschreven¦übersteuert¦contourné(s)¦omitido(s)¦ignorado(s)
+Checklist skipped.¦Checklist overgeslagen.¦Checkliste übersprungen.¦Checklist ignorée.¦Lista omitida.¦Checklist ignorada.
+Pen¦Pen¦Stift¦Stylo¦Lápiz¦Caneta
+Clear¦Wissen¦Löschen¦Effacer¦Borrar¦Limpar
+Announcements¦Omroepen¦Durchsagen¦Annonces¦Anuncios¦Anúncios
+Fetch OFP¦OFP ophalen¦OFP abrufen¦Récupérer l'OFP¦Obtener OFP¦Obter OFP
+Load your latest SimBrief plan to generate the announcements.¦Laad je laatste SimBrief-plan om de omroepen te maken.¦Lade deinen neuesten SimBrief-Plan, um die Durchsagen zu erstellen.¦Chargez votre dernier plan SimBrief pour générer les annonces.¦Carga tu último plan de SimBrief para generar los anuncios.¦Carregue seu último plano do SimBrief para gerar os anúncios.
+Enter your SimBrief Pilot ID or username first.¦Voer eerst je SimBrief Pilot ID of gebruikersnaam in.¦Gib zuerst deine SimBrief Pilot-ID oder deinen Benutzernamen ein.¦Saisissez d'abord votre identifiant pilote ou nom d'utilisateur SimBrief.¦Introduce primero tu ID de piloto o usuario de SimBrief.¦Digite primeiro seu ID de piloto ou nome de usuário do SimBrief.
+No OFP loaded yet. Enter your SimBrief ID above and click “Fetch OFP”.¦Nog geen OFP geladen. Vul hierboven je SimBrief ID in en klik op “OFP ophalen”.¦Noch kein OFP geladen. Gib oben deine SimBrief-ID ein und klicke auf „OFP abrufen“.¦Aucun OFP chargé. Saisissez votre identifiant SimBrief ci-dessus et cliquez sur « Récupérer l'OFP ».¦Aún no hay OFP cargado. Introduce tu ID de SimBrief arriba y pulsa “Obtener OFP”.¦Nenhum OFP carregado. Digite seu ID do SimBrief acima e clique em “Obter OFP”.
+Fetch failed: {0}.¦Ophalen mislukt: {0}.¦Abruf fehlgeschlagen: {0}.¦Échec de la récupération : {0}.¦Error al obtener: {0}.¦Falha ao obter: {0}.
+`.split('\n').forEach(l=>{const p=l.split('¦');D[p[0]]=p.slice(1)});
+const t=(k,...a)=>{let v=(ST.lang!='en'&&D[k]&&D[k][LI[ST.lang]])||k;a.forEach((x,i)=>v=v.split('{'+i+'}').join(x));return v};
+const SKIP='.row,.sec,.ti,pre,textarea,.chips,.mt,.card b,.note,.tr,option,.unit,.spt,.spl';
+function xt(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;const v=n.nodeValue.trim();if(v&&D[v]&&D[v][LI[ST.lang]])n.nodeValue=n.nodeValue.replace(v,D[v][LI[ST.lang]])}
+function xl(r){if(ST.lang=='en')return;if(!(r.closest&&r.closest(SKIP))){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(xt)}
+  [r,...r.querySelectorAll('[placeholder],[title],[aria-label]')].forEach(e=>['placeholder','title','aria-label'].forEach(at=>{const v=e.getAttribute&&e.getAttribute(at);if(v&&D[v]&&D[v][LI[ST.lang]])e.setAttribute(at,D[v][LI[ST.lang]])}))}
+if(ST.lang!='en')new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType==3?xt(n):n.nodeType==1&&xl(n)))).observe(document.body,{childList:true,subtree:true});
+
+/* ---------- storage ---------- */
+const folders=()=>[{id:'cl-gen',sec:'cl',parent:null,type:'folder',name:'General',lock:1},{id:'cl-air',sec:'cl',parent:null,type:'folder',name:'Airline Specific',lock:1}];
+function fresh(){const n=folders();SEED.forEach(md=>n.push({id:uid(),sec:'cl',parent:'cl-gen',type:'file',name:sname(md),md,seed:slug(sname(md))}));return{nodes:n,checks:{},open:{'cl-gen':1},seedV:SV}}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||fresh();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert(t('Saving failed: browser storage is full or blocked.'))}};
+if((S.seedV||0)<SV){SEED.forEach(md=>{const nm=sname(md),k=slug(nm),n=S.nodes.find(x=>x.sec=='cl'&&x.type=='file'&&(x.seed===k||(!x.seed&&x.name===nm)));if(n){n.md=md;n.seed=k}else S.nodes.push({id:uid(),sec:'cl',parent:'cl-gen',type:'file',name:nm,md,seed:k})});S.seedV=SV;save()}
+
+/* ---------- state ---------- */
+let sec='cl',sel=null,V={t:'folder',id:null};const NT=['ann'];
+const get=id=>S.nodes.find(n=>n.id===id);
+const logoOf=n=>{for(let x=n,i=0;x&&i<12;x=get(x.parent),i++)if(x.logo)return{src:x.logo,own:x===n};return null};
+const lgi=n=>{const L=logoOf(n);return L?`<img class="lgi ${L.own?'':'inh'}" src="${L.src}" alt="">`:''};
+const kids=(s,p)=>S.nodes.filter(n=>n.sec===s&&n.parent===p).sort((a,b)=>(b.type=='folder')-(a.type=='folder')||(a.ord!=null&&b.ord!=null?a.ord-b.ord:a.ord!=null?-1:b.ord!=null?1:a.name.localeCompare(b.name,'en')));
+const path=id=>{const n=get(id);return n?(n.parent?path(n.parent)+' / ':'')+n.name:''};
+const dl=(name,content,type)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+const exportMd=(name,md)=>{if(!/^#\s/m.test(md))md='# '+name+'\n'+md;dl((name.replace(/[^\w.-]+/g,'_').replace(/^_+|_+$/g,'')||'checklist')+'.md',md,'text/markdown;charset=utf-8')};
+
+/* ---------- checklist parser ---------- */
+function parse(md,ov){const T={secs:[],n:0};let s=null,m;
+  md.split(/\r?\n/).forEach(l=>{if(!l.trim()||/^#\s/.test(l))return;
+    if(m=l.match(/^##\s+(.*)/)){const sp=/\{special\}\s*$/i.test(m[1]);const nm=m[1].replace(/\s*\{special\}\s*$/i,'').trim();T.secs.push(s={name:nm,sp:ov&&nm in ov?!!ov[nm]:sp,i:T.secs.length,rows:[]});return}
+    if(!s)T.secs.push(s={name:'Checklist',sp:false,i:T.secs.length,rows:[]});
+    m=l.match(/^###\s+(.*)/)||l.match(/^>\s*(.*)/);
+    if(m)s.rows.push({note:m[1]});
+    else if(/^\s*\|/.test(l)){if(/^\s*\|[\s:|-]+\|?\s*$/.test(l))return;s.rows.push({tr:l.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.replace(/\*\*/g,'').trim())})}
+    else if(m=l.match(/^(\s*)[-*]\s+(.*)/)){const[a,...b]=m[2].split('|');s.rows.push({k:T.n++,sub:!!m[1].length,a:a.trim(),b:b.join('|').trim()})}});
+  return T}
+function secsHTML(T,c,mode,ed){return`<div class="secs">`+T.secs.filter(s=>mode==2||(mode==1)===s.sp).map(s=>{const it=s.rows.filter(r=>r.k!==undefined),ok=c&&it.length&&it.every(r=>c[r.k]);
+  return`<section class="sec ${s.sp?'sp':''} ${ok?'ok':''}"><h3><span>${s.sp?'<span class="spb">SPECIAL</span> ':''}${esc(s.name)}</span><span class="hr">${c&&it.length?it.filter(r=>c[r.k]).length+'/'+it.length:''}${ed?`<button class="mini" data-skip="${s.i}" title="Skip this section">Skip</button><button class="mini ${s.sp?'on':''}" data-sp="${s.i}" title="Mark as special procedure">★ Special</button>`:''}</span></h3>`+s.rows.map(r=>r.note!==undefined?`<div class="note">${esc(r.note)}</div>`:r.tr?`<div class="tr">${r.tr.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:
+  `<div class="row ${r.sub?'sub':''} ${c&&c[r.k]?(c[r.k]==2?'d ov':'d'):''}" data-k="${r.k}" tabindex="0" role="checkbox" aria-checked="${!!(c&&c[r.k])}"><span class="box"></span><span class="a">${esc(r.a)}</span>${r.b?`<span class="dots"></span><span class="b">${esc(r.b)}</span>`:''}</div>`).join('')+`</section>`}).join('')+`</div>`}
+
+/* ---------- actions ---------- */
+function newFolder(){if(!sel)return alert(t('Select General or Airline Specific first.'));
+  const n=prompt(t('Folder name (e.g. aircraft, airline or topic):'));if(!n||!n.trim())return;
+  S.nodes.push({id:uid(),sec:'cl',parent:sel,type:'folder',name:n.trim()});S.open[sel]=1;save();render()}
+function upload(){if(!sel)return alert(t('Select a folder (General or an airline) first to place the checklist in.'));
+  const f=$('#file');f.accept='.md,.markdown,.txt';f.multiple=true;f.value='';f.onchange=async()=>{
+    for(const x of f.files){const nm=x.name.replace(/\.[^.]+$/,''),md=await x.text();S.nodes.push({id:uid(),sec:'cl',parent:sel,type:'file',name:title(md)==='Untitled checklist'?nm:sname(md),md})}
+    S.open[sel]=1;save();render()};f.click()}
+async function del(){const n=get(sel);if(!n||n.lock)return;
+  if(!confirm(t('Delete "{0}" and everything inside it? This cannot be undone.',n.name)))return;
+  const ids=[],walk=i=>{ids.push(i);S.nodes.filter(x=>x.parent===i).forEach(x=>walk(x.id))};walk(n.id);
+  S.nodes=S.nodes.filter(x=>!ids.includes(x.id));ids.forEach(i=>delete S.checks[i]);
+  sel=n.parent;V={t:'folder',id:sel};save();render()}
+function open(id){const n=get(id);if(n.type=='folder'){S.open[id]=!S.open[id]||V.id!==id?1:0;sel=id;V={t:'folder',id};save()}
+  else{sel=n.parent;V={t:'cl',id,tab:0,si:null}}render()}
+function tab(s){sec=s;sel=null;V={t:NT.includes(s)?s:'folder',id:null};render()}
+
+/* ---------- folder & checklist views ---------- */
+function folderView(){const kk=kids('cl',sel),n=get(sel);
+  let h=`<div class="crumb">${sel?esc(path(sel)):'Checklists'}</div><div class="fh">${n?`<button class="lgbox ${logoOf(n)?'has':''}" id="fl" aria-label="Logo">${logoOf(n)?`<img class="${logoOf(n).own?'':'inh'}" src="${logoOf(n).src}" alt="">`:'+ Logo'}</button>`:''}<h1>${n?esc(n.name):'Checklists'}</h1></div>
+  <div class="mu">Select a checklist to tick off its items, or create your own in the editor.</div>`;
+  if(!kk.length)h+=!sel?'':`<div class="empty">This folder is empty. Use “+ Folder” to create a subfolder or “Upload” to add a file.</div>`;
+  else h+=`<div class="grid">`+kk.map(k=>`<div class="card" data-id="${k.id}"><b>${lgi(k)}${k.type=='folder'?'▸ ':''}${esc(k.name)}</b><span>${k.type=='folder'?t('{0} items',kids('cl',k.id).length):'Interactive checklist'}</span></div>`).join('')+`</div>`;
+  return h}
+function clView(){const n=get(V.id),T=parse(n.md,n.spo),c=S.checks[n.id]||(S.checks[n.id]={}),hasSp=T.secs.some(s=>s.sp),tb=hasSp?(V.tab|0):0,
+  N=T.secs.filter(s=>!s.sp).flatMap(s=>s.rows.filter(r=>r.k!==undefined)),d=N.filter(r=>c[r.k]).length,pct=N.length?Math.round(d/N.length*100):0,ov=N.filter(r=>c[r.k]==2).length;
+  return`<div class="crumb">${esc(path(n.parent))}</div><div class="head"><div><h1>${logoOf(n)?`<img class="lgh" src="${logoOf(n).src}" alt="">`:''}${esc(n.name)}</h1><div class="mu">${t('{0} of {1} items checked ({2}%)',d,N.length,pct)}${ov?` · <span style="color:var(--am)">${ov} <span>overridden</span></span>`:''}</div></div><div class="sp"></div>
+  <div class="bar"><i style="width:${pct}%"></i></div><button class="btn" id="skip">Skip checklist</button><button class="btn" id="reset">Reset</button><button class="btn" id="clg">Logo</button><button class="btn" id="edit">Edit</button><button class="btn" id="xmd">Export .md</button><button class="btn" onclick="print()">Print</button></div>
+  ${N.length&&d==N.length?`<div class="done">${ov==N.length?'Checklist skipped.':'All items checked.'}</div>`:''}`+clBlocks(n,T,c)}
+function clBlocks(n,T,c){const done=s=>{const it=s.rows.filter(r=>r.k!==undefined);return[it.filter(r=>c[r.k]).length,it.length]};
+  const nor=T.secs.filter(s=>!s.sp),sps=T.secs.filter(s=>s.sp),order=[...nor,...sps];if(!order.length)return'';
+  if(V.si==null||!T.secs[V.si]){const f=nor.find(s=>{const[a,b]=done(s);return b&&a<b});V.si=(f||order[0]).i}
+  const cur=T.secs[V.si],pos=order.indexOf(cur),prev=order[pos-1],next=order[pos+1],[a,b]=done(cur);
+  const blk=s=>{const[x,y]=done(s);return`<button class="clb ${s.sp?'sp':''} ${y&&x==y?'ok':''} ${s.i==V.si?'on':''}" data-si="${s.i}"><b>${esc(s.name)}</b><span>${y?x+'/'+y:''}</span><i style="width:${y?Math.round(x/y*100):0}%"></i></button>`};
+  return`<div class="clx"><div class="clnav" role="tablist">${nor.map(blk).join('')}${sps.length?`<div class="clsep">SPECIAL PROCEDURES</div>`+sps.map(blk).join(''):''}</div>
+  <div class="clpane"><div class="clcap">${esc(n.name.toUpperCase())} · ${cur.sp?'SPECIAL PROCEDURE':'NORMAL CHECKLIST'}</div>${secsHTML({secs:[cur]},c,2,1)}
+  ${b&&a==b?`<div class="clok">— ${esc(cur.name.toUpperCase())} COMPLETE —</div>`:''}
+  <div class="clfoot">${prev?`<button class="btn" data-si="${prev.i}">← ${esc(prev.name)}</button>`:''}<div class="sp"></div>${next?`<button class="btn ${b&&a==b?'pri':''}" data-si="${next.i}">${esc(next.name)} →</button>`:''}</div></div></div>
+  <div class="clall">${secsHTML(T,c,2,0)}</div>`}
+function paintCl(){const m=$('#main'),st=m.scrollTop;m.innerHTML=clView();m.scrollTop=st;const n=get(V.id);
+  $('#reset').onclick=()=>{if(confirm(t('Clear all checkmarks of this checklist?'))){S.checks[V.id]={};save();paintCl()}};
+  $('#edit').onclick=()=>{V.t='edit';render()};$('#xmd').onclick=()=>exportMd(n.name,n.md);$('#clg').onclick=()=>pickLogo(n);
+  $('#skip').onclick=()=>{if(!confirm(t('Skip this checklist? All open items will be marked as overridden.')))return;const T=parse(n.md,n.spo),c=S.checks[n.id]||(S.checks[n.id]={});T.secs.filter(x=>!x.sp).forEach(x=>x.rows.forEach(r=>{if(r.k!==undefined&&!c[r.k])c[r.k]=2}));save();paintCl()}}
+
+/* ---------- checklist editor ---------- */
+function editView(){const n=V.id&&get(V.id),opts=S.nodes.filter(x=>x.sec=='cl'&&x.type=='folder').map(x=>`<option value="${x.id}" ${(n?n.parent:sel)===x.id?'selected':''}>${esc(path(x.id))}</option>`).join('');
+  const tpl=`# Checklist name\n## BEFORE START\n- PARKING BRAKE | SET\n- BEACON | ON\n> Optional note\n## BEFORE TAKEOFF\n- FLAPS | SET\n  - Sub-item (indented)\n## DE-ICE PROCEDURE {special}\n- ANTI ICE | OFF\n- PACKS | OFF\n`;
+  return`<div class="ed"><h1>${n?'Edit checklist':'Checklist editor'}</h1>
+  <p class="hint"><code># Title</code> · <code>## Section</code> · <code>## Section {special}</code> · <code>- ITEM | RESPONSE</code> · <code>&gt; note</code> · <code>### subheading</code> · <code>| table | row |</code></p>
+  <p class="hint">Two spaces + - for a sub-item. Mark a section with {special} to show it in the Special Procedures tab with an orange border. Upload a .md file or type directly.</p>
+  <div class="bar2"><input id="en" placeholder="Name (empty = title from file)" value="${n?esc(n.name):''}" size="28"><select id="ef"><option value="">Select folder…</option>${opts}</select>
+  <button class="btn" id="eu">Upload .md</button><button class="btn" id="ex">Export .md</button><button class="btn pri" id="es">Save</button><button class="btn" id="ec">Cancel</button></div>
+  <div class="split"><textarea id="md" spellcheck="false">${esc(n?n.md:tpl)}</textarea><div id="pv"></div></div></div>`}
+function pv(){const T=parse($('#md').value);$('#pv').innerHTML=T.n?secsHTML(T,null,2):'<div class="empty">A preview appears here once you add items.</div>'}
+function bindEdit(){const n=V.id&&get(V.id);pv();$('#md').oninput=pv;
+  $('#eu').onclick=()=>{const f=$('#file');f.accept='.md,.markdown,.txt';f.multiple=false;f.value='';f.onchange=async()=>{if(f.files[0]){$('#md').value=await f.files[0].text();if(!$('#en').value)$('#en').value=sname($('#md').value);pv()}};f.click()};
+  $('#ex').onclick=()=>exportMd($('#en').value.trim()||sname($('#md').value),$('#md').value);
+  $('#ec').onclick=()=>{V=n?{t:'cl',id:n.id,tab:0}:{t:'folder',id:sel};render()};
+  $('#es').onclick=()=>{const md=$('#md').value,f=$('#ef').value,nm=$('#en').value.trim()||sname(md);
+    if(!f)return alert(t('Select a folder to save the checklist in.'));if(!parse(md).n)return alert(t('The checklist has no items yet. Use lines like "- ITEM | RESPONSE".'));
+    if(n){n.md=md;n.name=nm;n.parent=f;delete S.checks[n.id];V={t:'cl',id:n.id,tab:0}}else{const id=uid();S.nodes.push({id,sec:'cl',parent:f,type:'file',name:nm,md});V={t:'cl',id,tab:0}}
+    sel=f;S.open[f]=1;save();render()}}
+
+/* ---------- SimBrief OFP (only what the announcements need) ---------- */
+const OK=SK('ofp.v1');let O;try{O=JSON.parse(localStorage.getItem(OK))}catch(e){}O=O||{id:'',data:null,at:null};
+const saveO=()=>{try{localStorage.setItem(OK,JSON.stringify(O))}catch(e){}};
+let W;try{W=JSON.parse(localStorage.getItem(SK('wx.v2')))}catch(e){}if(W&&!W.aps)W=null;
+let WH=[];try{WH=JSON.parse(localStorage.getItem(SK('wxhide')))||[]}catch(e){}
+const saveH=()=>{try{localStorage.setItem(SK('wxhide'),JSON.stringify(WH))}catch(e){}};
+const normN=n=>Array.isArray(n)?n:n&&typeof n=='object'?(Object.values(n).find(Array.isArray)||(n.notam_text?[n]:[])):[];
+async function loadOfp(id){
+  const r=await fetch('https://www.simbrief.com/api/xml.fetcher.php?'+(/^\d+$/.test(id)?'userid=':'username=')+encodeURIComponent(id)+'&json=1'),j=await r.json();
+  if(!j.fetch||j.fetch.status!=='Success')throw new Error((j.fetch&&j.fetch.status)||'Unknown error');
+  const{general,origin,destination,aircraft,fuel,params,times,text,files,weights,atc,crew}=j,w=j.weather||{};
+  O={id,at:new Date().toLocaleString(),data:{general,origin,destination,aircraft,fuel,params,times,weights,atc,crew,text:{plan_html:text&&text.plan_html},files,navlog:[].concat((j.navlog&&j.navlog.fix)||[]).filter(f=>f&&f.ident&&f.fuel_plan_onboard!==undefined&&f.fuel_plan_onboard!=='').map(f=>({id:f.ident,via:f.via_ident||'',ofob:Math.round(+f.fuel_plan_onboard)}))}};saveO();
+  const AP=(o,role,pre)=>o&&o.icao_code?{icao:o.icao_code,role,name:o.name||'',metar:o.metar||w[pre+'_metar']||'',taf:o.taf||w[pre+'_taf']||''}:null;
+  W={at:O.at,aps:[AP(origin,'DEP','orig'),AP(destination,'ARR','dest'),...[].concat(j.alternate||[]).map((a,i)=>AP(a,'ALT',i?'x':'altn'))].filter(Boolean),notams:normN(j.notams),keys:Object.keys(j).join(', ')};
+  try{localStorage.setItem(SK('wx.v2'),JSON.stringify(W))}catch(e){}
+  WH=[];saveH();WC={};if(typeof SPK!='undefined')Object.assign(SPK.o,{depT:'',arrT:'',slot:''})}
+let WC={};
+const NN=()=>ST.net=='ivao'?'IVAO':'VATSIM';
+const info=ic=>W&&W.aps.find(a=>a.icao===ic)||{};
+const getLive=ic=>WC[ic]||(WC[ic]=(async()=>{const o={};
+  try{const r=await fetch(ST.net=='ivao'?'https://wx.ivao.aero/metar.php?id='+ic:'https://metar.vatsim.net/'+ic),x=(await r.text()).trim();if(r.ok&&x&&!/<html/i.test(x))o.metar=x}catch(e){}
+  o.t=new Date().toLocaleTimeString();return o})());
+
+/* ---------- four clocks (UTC, your local time, departure, arrival) ---------- */
+const clkOff=v=>{const n=parseFloat(v);return isNaN(n)?null:n};
+const clkTz=o=>{if(o==null)return'';const s=o<0?'-':'+',a=Math.abs(o),hh=Math.floor(a),mm=Math.round((a-hh)*60);return'UTC'+s+hh+(mm?':'+String(mm).padStart(2,'0'):'')};
+function clkVals(){const now=new Date(),d=O&&O.data,tm=(d&&d.times)||{},p=n=>String(n).padStart(2,'0'),
+  fmt=(dt,utc)=>{const H=utc?dt.getUTCHours():dt.getHours(),M=utc?dt.getUTCMinutes():dt.getMinutes(),S=utc?dt.getUTCSeconds():dt.getSeconds(),
+    day=dt.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',...(utc?{timeZone:'UTC'}:{})});return{t:p(H)+':'+p(M),s:p(S),day}},
+  at=off=>off==null?null:fmt(new Date(now.getTime()+off*3600000),true),lo=-now.getTimezoneOffset()/60,
+  od=clkOff(tm.orig_timezone),oa=clkOff(tm.dest_timezone);
+  return{utc:{...fmt(now,true),z:'UTC'},loc:{...fmt(now,false),z:clkTz(lo)},dep:at(od)&&{...at(od),z:clkTz(od)},arr:at(oa)&&{...at(oa),z:clkTz(oa)},
+    di:d&&d.origin&&d.origin.icao_code||'',ai:d&&d.destination&&d.destination.icao_code||''}}
+function clkHTML(){const v=clkVals(),c=(k,l,x,ic)=>`<div class="ck4" data-ck="${k}"><span class="ck4l">${esc(t(l))}${ic?` <em>${esc(ic)}</em>`:''}</span><b><i class="ck4t">${x?x.t:'––:––'}</i><small class="ck4s">${x?':'+x.s:''}</small></b><span class="ck4d">${x?esc(x.day+' · '+x.z):esc(t('Load an OFP first'))}</span></div>`;
+  return`<div class="ck4w">${c('utc','UTC',v.utc)}${c('loc','Local (your time)',v.loc)}${c('dep','Local time at departure',v.dep,v.di)}${c('arr','Local time at arrival',v.arr,v.ai)}</div>`}
+setInterval(()=>{const w=document.querySelectorAll('.ck4');if(!w.length)return;const v=clkVals();w.forEach(e=>{const x=v[e.dataset.ck];if(!x)return;e.querySelector('.ck4t').textContent=x.t;e.querySelector('.ck4s').textContent=':'+x.s;e.querySelector('.ck4d').textContent=x.day+' · '+x.z})},1000);
+
+/* ---------- Pilot speech (generated from OFP + weather) ---------- */
+const SPA={KLM:['KLM Royal Dutch Airlines','KL','nl'],KLC:['KLM Cityhopper','WA','nl'],TRA:['Transavia','HV','nl'],MPH:['Martinair','MP','nl'],CND:['Corendon Dutch Airlines','CD','nl'],TFL:['TUI','OR','nl'],
+ JAF:['TUI fly','TB','nl fr'],BEL:['Brussels Airlines','SN','nl fr'],ABB:['Air Belgium','KF','nl fr'],
+ DLH:['Lufthansa','LH','de'],CLH:['Lufthansa CityLine','CL','de'],EWG:['Eurowings','EW','de'],CFG:['Condor','DE','de'],TUI:['TUIfly','X3','de'],SXS:['SunExpress','XQ','de'],GEC:['Lufthansa Cargo','LH','de'],BOX:['AeroLogic','3S','de'],DCS:['DC Aviation','','de'],
+ AUA:['Austrian Airlines','OS','de'],SWR:['Swiss','LX','de fr'],EDW:['Edelweiss','WK','de fr'],EZS:['easyJet','DS','de fr'],LGL:['Luxair','LG','fr de'],
+ AFR:['Air France','AF','fr'],HOP:['Air France','A5','fr'],TVF:['Transavia France','TO','fr'],CRL:['Corsair','SS','fr'],FBU:['French bee','BF','fr'],AIB:['Air Caraïbes','TX','fr'],REU:['Air Austral','UU','fr'],
+ ACA:['Air Canada','AC','fr'],ROU:['Air Canada Rouge','RV','fr'],TSC:['Air Transat','TS','fr'],JZA:['Air Canada Express','QK','fr']};
+const SPL={en:'English',nl:'Nederlands',de:'Deutsch',fr:'Français'},SPV={en:'en-GB',nl:'nl-NL',de:'de-DE',fr:'fr-FR'};
+const SPWX={clr:['clear skies','een heldere lucht','klares Wetter','un ciel dégagé'],few:['a few clouds','enkele wolken','leichte Bewölkung','quelques nuages'],
+ sct:['partly cloudy skies','half bewolkt weer','wechselnde Bewölkung','un ciel partiellement nuageux'],bkn:['mostly cloudy skies','zwaar bewolkt weer','überwiegend bewölktes Wetter','un ciel très nuageux'],
+ ovc:['overcast skies','een betrokken lucht','bedeckter Himmel','un ciel couvert'],dz:['drizzle','motregen','Nieselregen','de la bruine'],ltra:['light rain','lichte regen','leichter Regen','une pluie faible'],
+ ra:['rain','regen','Regen','de la pluie'],sh:['showers','buien','Schauerwetter','des averses'],sn:['snow','sneeuw','Schneefall','de la neige'],br:['mist','nevel','Dunst','de la brume'],
+ fg:['fog','mist','Nebel','du brouillard'],ts:['thunderstorms','onweer','Gewitter','des orages']};
+let SPK={type:'wel',wx:null,o:{deice:false,dm:15,tm:'',q:'',dr:'atc',dmin:30,gr:'wx',gmin:15,hotD:false,coldD:false,hotA:false,coldA:false,slot:'',su:'utc',sr:'',depT:'',arrT:''}};
+const spSet=()=>{ST.spk=ST.spk||{};const s=ST.spk;s.n=s.n||{};s.air=s.air||{};s.lang=s.lang||{};if(s.auto===undefined)s.auto=true;return s};
+const tcase=s=>{s=String(s||'').trim();return s&&s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s\-\/'(])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):s};
+function spMetar(m){if(!m)return null;const r={},x=' '+m.toUpperCase()+' ';
+  const tt=x.match(/\s(M?\d{2})\/(M?\d{2})?\s/);if(tt)r.t=+tt[1].replace('M','-');
+  const w=x.match(/\s(\d{3}|VRB)(\d{2,3})(G(\d{2,3}))?(KT|MPS)\s/);if(w){const f=w[5]=='MPS'?1.944:1;r.w=Math.round(+w[2]*f);r.g=w[4]?Math.round(+w[4]*f):0}
+  if(/\sTS|TS\s|VCTS/.test(x))r.c='ts';else if(/\s[-+]?(SH)?SN\s|\sSHSN/.test(x))r.c='sn';else if(/\s[-+]?SH(RA|GR|GS)?\s/.test(x))r.c='sh';
+  else if(/\s-RA\s/.test(x))r.c='ltra';else if(/\s\+?RA\s/.test(x))r.c='ra';else if(/\s[-+]?DZ\s/.test(x))r.c='dz';else if(/\s(MI|BC|FZ|PR)?FG\s/.test(x))r.c='fg';
+  else{const cl=[...x.matchAll(/\s(FEW|SCT|BKN|OVC|VV)\d{3}/g)].map(a=>a[1]);r.c=cl.includes('OVC')||cl.includes('VV')?'ovc':cl.includes('BKN')?'bkn':cl.includes('SCT')?'sct':cl.includes('FEW')?'few':/\sBR\s/.test(x)?'br':'clr';
+    if(r.c=='clr'&&/\sBR\s/.test(x))r.c='br'}
+  return r}
+const spChanged=v=>{const a=v.wx0,b=v.wx;if(!a||!b)return false;const wc=x=>(x.w>=20||x.g>=30)?1:0;return a.c!==b.c||(a.t!=null&&b.t!=null&&Math.abs(a.t-b.t)>=3)||wc(a)!==wc(b)};
+function spLangs(icao){const s=spSet(),a=SPA[icao],cust=s.air[icao]||{};if(!s.auto)return['en',...['nl','de','fr'].filter(l=>s.lang[l])];
+  const auto=(cust.l!=null?cust.l:a?a[2]:'').split(/\s+/).filter(Boolean);return['en',...['nl','de','fr'].filter(l=>auto.includes(l))]}
+function spData(d){const s=spSet(),g=d.general||{},o=d.origin||{},de=d.destination||{},tm=d.times||{},cr=d.crew||{},ic=(g.icao_airline||'').toUpperCase(),a=SPA[ic],cu=s.air[ic]||{};
+  const tzv=(...a)=>{for(const x of a){const n=parseFloat(x);if(!isNaN(n))return n}return null},oo=tzv(tm.orig_timezone,o.timezone),ao=tzv(tm.dest_timezone,de.timezone);
+  const loc=(ep,tz)=>ep?new Date((+ep+(tz||0)*3600)*1000):null,ovr=(dt,hm)=>{const m=/^(\d{1,2}):(\d{2})/.exec(hm||'');if(!m)return dt;const b=dt||new Date(),r=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate(),+m[1],+m[2]));return r};
+  const dep0=loc(tm.sched_out||tm.est_out,oo),arr0=loc(tm.est_in||tm.sched_in,ao),dep=ovr(dep0,SPK.o.depT),arr=ovr(arr0,SPK.o.arrT);
+  const metar0=info(de.icao_code).metar||de.metar||'',metar=SPK.wx&&SPK.wx.icao==de.icao_code?SPK.wx.metar:metar0;
+  return{air:cu.name||(a?a[0]:ic),flt:((a&&a[1])||ic)+' '+(g.flight_number||''),cpt:s.cpt!=null&&s.cpt!==''?s.cpt:tcase(cr.cpt||''),
+    orig:s.n[o.icao_code]||tcase(o.name||o.icao_code||''),dest:s.n[de.icao_code]||tcase(de.name||de.icao_code||''),oi:o.icao_code||'',di:de.icao_code||'',
+    dur:+(tm.est_time_enroute||0),alt:+(g.initial_altitude||0),dep,arr,dep0,arr0,oo,ao,metar,wx:spMetar(metar),metar0,wx0:metar0&&metar0!==metar?spMetar(metar0):null,wxo:spMetar(info(o.icao_code).metar||o.metar||'')}}
+function spText(L,v,type){const i={en:0,nl:1,de:2,fr:3}[L],P=n=>n,h=dt=>dt?dt.getUTCHours():12,
+  gr=hh=>[['Good morning','Good afternoon','Good evening'],['Goedemorgen','Goedemiddag','Goedenavond'],['Guten Morgen','Guten Tag','Guten Abend'],['Bonjour','Bonjour','Bonsoir']][i][hh<12?0:hh<18?1:2],
+  hm=dt=>dt?(L=='fr'?dt.getUTCHours()+'h'+String(dt.getUTCMinutes()).padStart(2,'0'):String(dt.getUTCHours()).padStart(2,'0')+':'+String(dt.getUTCMinutes()).padStart(2,'0')):'',
+  num=n=>{const s=String(Math.round(n/1000)*1000).replace(/\B(?=(\d{3})+(?!\d))/g,L=='en'?',':L=='fr'?' ':'.');return s},
+  dur=sec=>{const H=Math.floor(sec/3600),M=Math.round(sec%3600/60),u=[['hour','hours','minute','minutes','and'],['uur','uur','minuut','minuten','en'],['Stunde','Stunden','Minute','Minuten','und'],['heure','heures','minute','minutes','et']][i],
+    a=H?H+' '+(H==1?u[0]:u[1]):'',b=M?M+' '+(M==1?u[2]:u[3]):'';return a&&b?a+' '+u[4]+' '+b:a||b},
+  w=v.wx,cond=w&&SPWX[w.c]?SPWX[w.c][i]:'',T=w&&w.t!=null?w.t:null,wind=w&&(w.w>=20||w.g>=30)?Math.max(w.w,w.g||0):0,
+  tF=T!=null?Math.round(T*9/5+32):null,cpt=v.cpt;
+  const wxs=()=>{if(!w||(!cond&&T==null))return'';const c={
+    en:`In ${v.dest} we can expect ${cond}${T!=null?` and a temperature of ${T} degrees Celsius, that is ${tF} degrees Fahrenheit`:''}.`+(wind?` It is quite windy there, with winds of around ${wind} knots.`:''),
+    nl:`In ${v.dest} verwachten we ${cond}${T!=null?` en een temperatuur van ${T} graden Celsius`:''}.`+(wind?` Er staat een flinke wind van ongeveer ${wind} knopen.`:''),
+    de:`In ${v.dest} erwartet uns ${cond}${T!=null?` bei ${T} Grad Celsius`:''}.`+(wind?` Es weht ein kräftiger Wind mit etwa ${wind} Knoten.`:''),
+    fr:`À ${v.dest}, nous attendons ${cond}${T!=null?` et une température de ${T} degrés Celsius`:''}.`+(wind?` Le vent y souffle assez fort, à environ ${wind} nœuds.`:'')};return c[L]};
+  const g1=gr(h(v.dep)),g3=gr(h(v.arr)),A=v.arr?hm(v.arr):'',D=v.dur?dur(v.dur):'',ALT=v.alt?num(v.alt):'';
+  const D2=v.dur?dur(Math.max(300,Math.round(v.dur/2/300)*300)):'',w0=v.wx0,ch=spChanged(v),c0=w0&&SPWX[w0.c]?SPWX[w0.c][i]:'',T0=w0&&w0.t!=null?w0.t:null,
+    sev=w&&(['ts','sn','fg'].includes(w.c)||w.w>=30||w.g>=40),bump=wind||sev;
+  const C={
+   cru:{en:`Ladies and gentlemen, this is your captain speaking once again. We are now cruising${ALT?` at ${ALT} feet`:''}${D2?`, with approximately ${D2} of flying still ahead of us`:''}.${A?` We expect to arrive in ${v.dest} at around ${A} local time.`:''}\n\n${wxs()}\n\nThe seatbelt sign has been switched off, but we recommend that you keep your seatbelt loosely fastened whenever you are seated. Enjoy the rest of the flight.`,
+    nl:`Dames en heren, hier spreekt nogmaals uw gezagvoerder. We vliegen nu${ALT?` op ${ALT} voet`:''}${D2?` en hebben nog ongeveer ${D2} voor de boeg`:''}.${A?` We verwachten rond ${A} lokale tijd in ${v.dest} te landen.`:''}\n\n${wxs()}\n\nHet gordelteken is uit, maar we raden u aan uw gordel losjes vast te houden zolang u zit. Geniet van de rest van de vlucht.`,
+    de:`Meine Damen und Herren, hier spricht noch einmal Ihr Kapitän. Wir befinden uns nun im Reiseflug${ALT?` in ${ALT} Fuß`:''}${D2?` und haben noch etwa ${D2} Flugzeit vor uns`:''}.${A?` Wir erwarten, gegen ${A} Uhr Ortszeit in ${v.dest} zu landen.`:''}\n\n${wxs()}\n\nDie Anschnallzeichen sind erloschen, wir empfehlen Ihnen jedoch, Ihren Gurt am Platz locker geschlossen zu halten. Genießen Sie den restlichen Flug.`,
+    fr:`Mesdames et messieurs, ici à nouveau votre commandant de bord. Nous sommes maintenant en croisière${ALT?` à ${ALT} pieds`:''}${D2?` et il nous reste environ ${D2} de vol`:''}.${A?` Nous prévoyons d'arriver à ${v.dest} vers ${A}, heure locale.`:''}\n\n${wxs()}\n\nLe signal des ceintures est éteint, mais nous vous recommandons de garder votre ceinture attachée lorsque vous êtes assis. Bonne fin de vol.`},
+   chg:{en:`Ladies and gentlemen, this is your captain with a short update on the weather in ${v.dest}.`+(ch&&c0?` When we departed, the forecast was ${c0}${T0!=null?` and ${T0} degrees`:''}.`:'')+(cond?` We now expect ${cond}${T!=null?` with a temperature of ${T} degrees Celsius`:''}.`:' We do not have updated weather information yet.')+(wind?` The wind has picked up to around ${wind} knots, so the approach may be a little bumpy.`:'')+(sev?` Because of the weather there may be a short delay before landing. We will keep you informed.`:'')+(bump?` Please keep your seatbelt fastened.`:'')+` Thank you.`,
+    nl:`Dames en heren, hier spreekt uw gezagvoerder met een korte update over het weer in ${v.dest}.`+(ch&&c0?` Bij vertrek verwachtten we nog ${c0}${T0!=null?` en ${T0} graden`:''}.`:'')+(cond?` Inmiddels verwachten we ${cond}${T!=null?` met een temperatuur van ${T} graden Celsius`:''}.`:' We hebben nog geen actuele weersinformatie.')+(wind?` De wind is aangetrokken tot ongeveer ${wind} knopen, dus de nadering kan wat onrustig zijn.`:'')+(sev?` Door het weer kan er een korte vertraging ontstaan voor de landing. We houden u op de hoogte.`:'')+(bump?` Wilt u uw gordel vastgemaakt houden.`:'')+` Dank u wel.`,
+    de:`Meine Damen und Herren, hier spricht Ihr Kapitän mit einem kurzen Wetter-Update für ${v.dest}.`+(ch&&c0?` Bei unserem Abflug war noch ${c0}${T0!=null?` bei ${T0} Grad`:''} vorhergesagt.`:'')+(cond?` Inzwischen erwartet uns ${cond}${T!=null?` bei ${T} Grad Celsius`:''}.`:' Aktuelle Wetterinformationen liegen uns noch nicht vor.')+(wind?` Der Wind hat auf etwa ${wind} Knoten aufgefrischt, daher kann der Anflug etwas unruhig werden.`:'')+(sev?` Aufgrund des Wetters kann es vor der Landung zu einer kurzen Verzögerung kommen. Wir halten Sie auf dem Laufenden.`:'')+(bump?` Bitte lassen Sie Ihren Sicherheitsgurt geschlossen.`:'')+` Vielen Dank.`,
+    fr:`Mesdames et messieurs, ici votre commandant de bord avec un point météo sur ${v.dest}.`+(ch&&c0?` Au départ, nous attendions ${c0}${T0!=null?` et ${T0} degrés`:''}.`:'')+(cond?` Nous attendons désormais ${cond}${T!=null?` avec une température de ${T} degrés Celsius`:''}.`:' Nous ne disposons pas encore de météo actualisée.')+(wind?` Le vent s'est renforcé à environ ${wind} nœuds ; l'approche pourrait donc être un peu agitée.`:'')+(sev?` En raison de la météo, un léger retard avant l'atterrissage est possible. Nous vous tiendrons informés.`:'')+(bump?` Nous vous demandons de garder votre ceinture attachée.`:'')+` Merci.`}};
+  const O=SPK.o||{},hmAdd=(dt,min)=>dt?hm(new Date(dt.getTime()+min*60000)):'',TM=+O.tm||0,Q=+O.q||0,DM=+O.dm||0,DL=+O.dmin||0,GM=+O.gmin||0;
+  const DR={atc:['This is due to an air traffic control restriction: because of busy airspace we have been given a later departure slot.','Dit komt door een beperking van de luchtverkeersleiding: vanwege drukte in het luchtruim hebben we een later vertrekslot gekregen.','Grund dafür ist eine Beschränkung der Flugsicherung: Wegen des hohen Verkehrsaufkommens haben wir einen späteren Startslot erhalten.',"Cela est dû à une restriction du contrôle aérien : en raison d'un espace aérien chargé, un créneau de départ plus tardif nous a été attribué."],
+   wx:['This is due to the current weather conditions.','Dit komt door de huidige weersomstandigheden.','Grund dafür sind die aktuellen Wetterbedingungen.','Cela est dû aux conditions météorologiques actuelles.'],
+   tech:['Our engineers are resolving a small technical issue. Your safety is always our highest priority.','Onze technici lossen een klein technisch probleem op. Uw veiligheid heeft altijd de hoogste prioriteit.','Unsere Techniker beheben gerade ein kleines technisches Problem. Ihre Sicherheit hat für uns oberste Priorität.','Nos techniciens règlent actuellement un petit problème technique. Votre sécurité est notre priorité absolue.'],
+   late:['This is due to the late arrival of our incoming aircraft.','Dit komt doordat ons toestel later is aangekomen.','Grund dafür ist die verspätete Ankunft unseres Flugzeugs.',"Cela est dû à l'arrivée tardive de notre avion."],
+   bag:['We are still waiting for the last baggage to be loaded.','We wachten nog tot de laatste bagage is ingeladen.','Wir warten noch darauf, dass das restliche Gepäck verladen wird.','Nous attendons la fin du chargement des derniers bagages.'],
+   pax:['We are waiting for a few connecting passengers.','We wachten nog op enkele overstappende passagiers.','Wir warten noch auf einige Umsteigepassagiere.','Nous attendons quelques passagers en correspondance.'],
+   deice:['The aircraft needs to be de-iced before departure.','Het toestel moet voor vertrek worden ontdooid.','Unser Flugzeug muss vor dem Abflug enteist werden.',"L'avion doit être dégivré avant le départ."],
+   fuel:['We are waiting for refuelling to be completed.','We wachten nog tot het tanken is afgerond.','Wir warten noch auf den Abschluss der Betankung.',"Nous attendons la fin de l'avitaillement en carburant."],
+   gnd:['This is due to a delay in ground handling.','Dit komt door een vertraging bij de grondafhandeling.','Grund dafür ist eine Verzögerung bei der Bodenabfertigung.',"Cela est dû à un retard de l'assistance au sol."]};
+  const GR={wx:['We did not have the required visibility to land safely.','Het zicht was niet voldoende om veilig te kunnen landen.','Die Sicht reichte für eine sichere Landung nicht aus.',"La visibilité n'était pas suffisante pour atterrir en toute sécurité."],
+   wind:['The wind conditions near the runway were not within our limits for a safe landing.','De wind bij de baan was niet binnen onze limieten voor een veilige landing.','Die Windverhältnisse an der Landebahn lagen nicht innerhalb unserer Grenzwerte für eine sichere Landung.',"Les conditions de vent près de la piste n'étaient pas dans nos limites pour un atterrissage en toute sécurité."],
+   rwy:['The runway was not yet clear when we were about to land.','De baan was nog niet vrij toen we wilden landen.','Die Landebahn war noch nicht frei, als wir landen wollten.',"La piste n'était pas encore dégagée au moment où nous devions atterrir."],
+   atc:['Air traffic control instructed us to go around to keep a safe distance from other traffic.','De luchtverkeersleiding gaf ons opdracht door te starten om voldoende afstand tot ander verkeer te houden.','Die Flugsicherung hat uns angewiesen durchzustarten, um ausreichend Abstand zu anderem Verkehr zu halten.',"Le contrôle aérien nous a demandé de remettre les gaz afin de maintenir une distance de sécurité avec un autre appareil."],
+   unst:['The approach did not meet our strict stability criteria, so we decided to go around.','De nadering voldeed niet aan onze strikte stabiliteitscriteria, daarom hebben we besloten door te starten.','Der Anflug entsprach nicht unseren strengen Stabilitätskriterien, deshalb haben wir uns zum Durchstarten entschieden.',"L'approche ne répondait pas à nos critères de stabilité stricts ; nous avons donc décidé de remettre les gaz."]};
+  const dr=(DR[O.dr]||DR.atc)[i],grs=(GR[O.gr]||GR.wx)[i],nd=DL?hmAdd(v.dep,DL):'';
+  const X={
+   tax:{en:`Ladies and gentlemen, this is your captain speaking. We are now taxiing to the runway${TM?`, which will take approximately ${dur(TM*60)}`:''}.${Q?` We are number ${Q} for departure.`:''}`+(O.deice?`\n\nDue to the current weather conditions, the aircraft needs to be de-iced before departure. We will shortly taxi to the de-icing area, where the aircraft will be sprayed with de-icing fluid. You may notice a smell and some noise during this procedure; this is completely normal.${DM?` The de-icing will take approximately ${dur(DM*60)}.`:''}`:'')+`\n\nCabin crew, please prepare the cabin for departure.`,
+    nl:`Dames en heren, hier spreekt uw gezagvoerder. We taxiën nu naar de startbaan${TM?`; dit duurt ongeveer ${dur(TM*60)}`:''}.${Q?` We zijn nummer ${Q} om te vertrekken.`:''}`+(O.deice?`\n\nVanwege de huidige weersomstandigheden moet het toestel voor vertrek worden ontdooid. We taxiën zo naar het de-icingplatform, waar het toestel wordt besproeid met ontdooiingsvloeistof. U kunt daarbij een geur ruiken en wat geluid horen; dat is volkomen normaal.${DM?` Het ontdooien duurt ongeveer ${dur(DM*60)}.`:''}`:'')+`\n\nCabinepersoneel, wilt u de cabine gereedmaken voor vertrek.`,
+    de:`Meine Damen und Herren, hier spricht Ihr Kapitän. Wir rollen nun zur Startbahn${TM?`; das wird etwa ${dur(TM*60)} dauern`:''}.${Q?` Wir sind Nummer ${Q} für den Start.`:''}`+(O.deice?`\n\nAufgrund der aktuellen Wetterbedingungen muss unser Flugzeug vor dem Abflug enteist werden. Wir rollen gleich zur Enteisungsfläche, wo das Flugzeug mit Enteisungsflüssigkeit besprüht wird. Dabei können Sie einen Geruch wahrnehmen und Geräusche hören; das ist völlig normal.${DM?` Die Enteisung dauert etwa ${dur(DM*60)}.`:''}`:'')+`\n\nKabinenbesatzung, bitte bereiten Sie die Kabine für den Start vor.`,
+    fr:`Mesdames et messieurs, ici votre commandant de bord. Nous roulons maintenant vers la piste${TM?`, ce qui prendra environ ${dur(TM*60)}`:''}.${Q?` Nous sommes numéro ${Q} au décollage.`:''}`+(O.deice?`\n\nEn raison des conditions météorologiques actuelles, l'avion doit être dégivré avant le départ. Nous allons rouler vers l'aire de dégivrage, où l'avion sera aspergé de liquide de dégivrage. Vous pourriez percevoir une odeur et quelques bruits ; c'est tout à fait normal.${DM?` Le dégivrage prendra environ ${dur(DM*60)}.`:''}`:'')+`\n\nPersonnel de cabine, veuillez préparer la cabine pour le décollage.`},
+   dly:{en:`Ladies and gentlemen, this is your captain speaking. Unfortunately our departure will be delayed${DL?` by approximately ${dur(DL*60)}`:''}. ${dr}${nd?` We now expect to depart at around ${nd} local time.`:''}\n\nWe apologise for the inconvenience and thank you for your patience. We will keep you informed as soon as we have more information.`,
+    nl:`Dames en heren, hier spreekt uw gezagvoerder. Helaas zal ons vertrek vertraagd zijn${DL?` met ongeveer ${dur(DL*60)}`:''}. ${dr}${nd?` We verwachten nu rond ${nd} lokale tijd te vertrekken.`:''}\n\nOnze excuses voor het ongemak en dank voor uw geduld. We houden u op de hoogte zodra we meer weten.`,
+    de:`Meine Damen und Herren, hier spricht Ihr Kapitän. Leider verzögert sich unser Abflug${DL?` um etwa ${dur(DL*60)}`:''}. ${dr}${nd?` Wir erwarten nun, gegen ${nd} Uhr Ortszeit abzufliegen.`:''}\n\nWir entschuldigen uns für die Unannehmlichkeiten und danken Ihnen für Ihre Geduld. Wir informieren Sie, sobald wir mehr wissen.`,
+    fr:`Mesdames et messieurs, ici votre commandant de bord. Notre départ sera malheureusement retardé${DL?` d'environ ${dur(DL*60)}`:''}. ${dr}${nd?` Nous prévoyons désormais de partir vers ${nd}, heure locale.`:''}\n\nNous vous prions de nous excuser pour ce désagrément et vous remercions de votre patience. Nous vous tiendrons informés dès que nous en saurons plus.`},
+   ga:{en:`Ladies and gentlemen, this is your captain speaking. As you may have noticed, we have just discontinued our approach and made a go-around. This is a normal and safe procedure. ${grs}\n\nWe will now position for another approach${GM?`, and we expect to land in approximately ${dur(GM*60)}`:''}. Please remain seated with your seatbelt fastened. Thank you for your understanding.`,
+    nl:`Dames en heren, hier spreekt uw gezagvoerder. Zoals u wellicht heeft gemerkt, hebben we zojuist de nadering afgebroken en een doorstart gemaakt. Dit is een normale en veilige procedure. ${grs}\n\nWe maken nu een nieuwe nadering${GM?` en verwachten over ongeveer ${dur(GM*60)} te landen`:''}. Wilt u blijven zitten met uw gordel vast. Dank u voor uw begrip.`,
+    de:`Meine Damen und Herren, hier spricht Ihr Kapitän. Wie Sie vielleicht bemerkt haben, haben wir soeben den Anflug abgebrochen und sind durchgestartet. Dies ist ein normales und sicheres Verfahren. ${grs}\n\nWir bereiten nun einen neuen Anflug vor${GM?` und erwarten, in etwa ${dur(GM*60)} zu landen`:''}. Bitte bleiben Sie mit geschlossenem Sicherheitsgurt sitzen. Vielen Dank für Ihr Verständnis.`,
+    fr:`Mesdames et messieurs, ici votre commandant de bord. Comme vous l'avez peut-être remarqué, nous venons d'interrompre notre approche et d'effectuer une remise des gaz. Il s'agit d'une procédure normale et sûre. ${grs}\n\nNous nous préparons maintenant pour une nouvelle approche${GM?` et prévoyons d'atterrir dans environ ${dur(GM*60)}`:''}. Nous vous prions de rester assis, ceinture attachée. Merci de votre compréhension.`}};
+  const oT=v.wxo&&v.wxo.t!=null?v.wxo.t:null,ice2=oT==null||oT<=3,wetc=w&&['sn','ra','ltra','dz','sh','fg','br','ts'].includes(w.c)?SPWX[w.c][i]:'';
+  const HD={hot:[`It is very warm today${oT!=null?` here in ${v.orig}, with an outside temperature of ${oT} degrees Celsius`:''}. While we are on the ground, the air conditioning needs some time to cool the cabin down; it will become more comfortable once the engines are running, and especially after take-off. To help keep the cabin cool, we kindly ask passengers seated at a window to close the window blinds. Please make sure you drink enough water; our cabin crew will be happy to bring you a glass of water.`,
+     `Het is vandaag erg warm${oT!=null?` hier in ${v.orig}, met een buitentemperatuur van ${oT} graden Celsius`:''}. Zolang we aan de grond staan, heeft de airconditioning even tijd nodig om de cabine af te koelen; het wordt aangenamer zodra de motoren draaien en zeker na de start. Om de cabine koel te houden, vragen we passagiers bij het raam vriendelijk om de zonneschermen te sluiten. Zorg ervoor dat u voldoende water drinkt; ons cabinepersoneel brengt u graag een glas water.`,
+     `Es ist heute sehr warm${oT!=null?` hier in ${v.orig}, bei einer Außentemperatur von ${oT} Grad Celsius`:''}. Solange wir am Boden sind, braucht die Klimaanlage etwas Zeit, um die Kabine abzukühlen; es wird angenehmer, sobald die Triebwerke laufen und vor allem nach dem Start. Damit die Kabine kühl bleibt, bitten wir die Fluggäste an den Fensterplätzen, die Sonnenblenden zu schließen. Bitte trinken Sie ausreichend Wasser; unsere Kabinenbesatzung bringt Ihnen gerne ein Glas Wasser.`,
+     `Il fait très chaud aujourd'hui${oT!=null?` à ${v.orig}, avec une température extérieure de ${oT} degrés Celsius`:''}. Tant que nous sommes au sol, la climatisation a besoin d'un peu de temps pour rafraîchir la cabine ; il fera plus agréable une fois les moteurs démarrés, et surtout après le décollage. Afin de garder la cabine au frais, nous demandons aux passagers assis près d'un hublot de baisser les volets. Pensez à bien vous hydrater ; notre équipage de cabine vous apportera volontiers un verre d'eau.`][i],
+   cold:[`It is very cold outside today${oT!=null?`, with a temperature of ${oT} degrees Celsius here in ${v.orig}`:''}. While the doors are open, the cabin may feel a bit chilly; it will warm up once the doors are closed and the engines are running. Blankets are available on request from our cabin crew.${ice2&&!O.deice?` Because of the low temperatures, the aircraft may need to be de-iced before departure; we will keep you informed.`:''}`,
+     `Het is vandaag erg koud buiten${oT!=null?`, met een temperatuur van ${oT} graden Celsius hier in ${v.orig}`:''}. Zolang de deuren open zijn, kan het in de cabine wat fris aanvoelen; het wordt warmer zodra de deuren dicht zijn en de motoren draaien. Ons cabinepersoneel heeft op verzoek dekens voor u.${ice2&&!O.deice?` Vanwege de lage temperatuur moet het toestel mogelijk worden ontdooid voor vertrek; we houden u daarvan op de hoogte.`:''}`,
+     `Draußen ist es heute sehr kalt${oT!=null?`, bei einer Temperatur von ${oT} Grad Celsius hier in ${v.orig}`:''}. Solange die Türen geöffnet sind, kann es in der Kabine etwas kühl sein; es wird wärmer, sobald die Türen geschlossen sind und die Triebwerke laufen. Decken erhalten Sie auf Wunsch bei unserer Kabinenbesatzung.${ice2&&!O.deice?` Aufgrund der niedrigen Temperaturen muss unser Flugzeug vor dem Abflug möglicherweise enteist werden; wir halten Sie auf dem Laufenden.`:''}`,
+     `Il fait très froid dehors aujourd'hui${oT!=null?`, avec une température de ${oT} degrés Celsius à ${v.orig}`:''}. Tant que les portes sont ouvertes, la cabine peut sembler un peu fraîche ; elle se réchauffera une fois les portes fermées et les moteurs démarrés. Des couvertures sont disponibles sur demande auprès de notre équipage de cabine.${ice2&&!O.deice?` En raison des basses températures, l'avion devra peut-être être dégivré avant le départ ; nous vous tiendrons informés.`:''}`][i]};
+  const HA={hot:[`As it is very warm in ${v.dest}, please protect yourself against the sun, drink plenty of water and take extra care of children and elderly passengers.`,
+     `Omdat het in ${v.dest} erg warm is, raden we u aan uzelf tegen de zon te beschermen, voldoende water te drinken en extra goed op kinderen en oudere passagiers te letten.`,
+     `Da es in ${v.dest} sehr warm ist, schützen Sie sich bitte vor der Sonne, trinken Sie ausreichend Wasser und achten Sie besonders auf Kinder und ältere Fluggäste.`,
+     `Comme il fait très chaud à ${v.dest}, protégez-vous du soleil, buvez suffisamment d'eau et soyez particulièrement attentifs aux enfants et aux personnes âgées.`][i],
+   cold:[`As it is cold in ${v.dest}, please dress warmly before leaving the aircraft. The stairs and the apron may be slippery, so please use the handrail and watch your step when disembarking.`,
+     `Omdat het in ${v.dest} koud is, raden we u aan zich warm aan te kleden voordat u het toestel verlaat. De trap en het platform kunnen glad zijn; gebruik daarom de leuning en let goed op waar u loopt.`,
+     `Da es in ${v.dest} kalt ist, ziehen Sie sich bitte warm an, bevor Sie das Flugzeug verlassen. Treppe und Vorfeld können glatt sein; bitte benutzen Sie den Handlauf und achten Sie beim Aussteigen auf Ihre Schritte.`,
+     `Comme il fait froid à ${v.dest}, pensez à bien vous couvrir avant de quitter l'avion. L'escalier et le tarmac peuvent être glissants ; tenez la rampe et faites attention en descendant.`][i]};
+  const HBs=(O.hotD?'\n\n'+HD.hot:'')+(O.coldD?'\n\n'+HD.cold:''),HAs=(O.hotA?'\n\n'+HA.hot:'')+(O.coldA?'\n\n'+HA.cold:'');
+  const pm=/^(\d{1,2}):(\d{2})$/.exec(O.slot||''),SR={boarding:['because boarding took longer than expected','omdat het boarden langer duurde dan verwacht','weil das Boarding länger gedauert hat als erwartet',"car l'embarquement a pris plus de temps que prévu"],
+    pax:['because we had to wait for some passengers','omdat we op enkele passagiers moesten wachten','weil wir auf einige Fluggäste warten mussten','car nous avons dû attendre quelques passagers'],
+    bag:['because loading the baggage took longer than planned','omdat het laden van de bagage langer duurde dan gepland','weil das Verladen des Gepäcks länger gedauert hat als geplant','car le chargement des bagages a pris plus de temps que prévu'],
+    gnd:['because of a delay in ground handling','door een vertraging bij de grondafhandeling','wegen einer Verzögerung bei der Bodenabfertigung',"en raison d'un retard de l'assistance au sol"],
+    tech:['because of a small technical issue','door een klein technisch probleem','wegen eines kleinen technischen Problems',"en raison d'un petit problème technique"],
+    atc:['because of air traffic control restrictions','door beperkingen van de luchtverkeersleiding','wegen Beschränkungen der Flugsicherung',"en raison de restrictions du contrôle aérien"]};
+  let NT='',NA='',SD=0;if(pm){let mn=+pm[1]*60+ +pm[2];if(O.su=='utc')mn+=Math.round((v.oo||0)*60);const b=v.dep||new Date();let nd=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate())+mn*60000);
+    if(v.dep&&nd-v.dep<-6*3600000)nd=new Date(nd.getTime()+86400000);NT=hm(nd);if(v.dep){SD=Math.round((nd-v.dep)/60000);if(v.arr)NA=hm(new Date(v.arr.getTime()+SD*60000))}}
+  const sr=SR[O.sr]?(i?', ':' ')+SR[O.sr][i]:'',SDs=SD>0?dur(SD*60):'';
+  const Z={slot:{en:`Ladies and gentlemen, this is your captain speaking. Unfortunately we have missed our original departure slot${sr}.`+(NT?` Air traffic control has given us a new departure slot at ${NT} local time${SDs?`, a delay of approximately ${SDs}`:''}.${NA?` We now expect to arrive in ${v.dest} at around ${NA} local time.`:''}`:` We are waiting for a new departure slot from air traffic control and will inform you as soon as we have it.`)+`\n\nWe apologise for the inconvenience and will do our best to make up some time en route. Thank you for your patience.`,
+    nl:`Dames en heren, hier spreekt uw gezagvoerder. Helaas hebben we ons oorspronkelijke vertrekslot gemist${sr}.`+(NT?` De luchtverkeersleiding heeft ons een nieuw vertrekslot gegeven om ${NT} lokale tijd${SDs?`; dat is een vertraging van ongeveer ${SDs}`:''}.${NA?` We verwachten nu rond ${NA} lokale tijd in ${v.dest} te landen.`:''}`:` We wachten op een nieuw vertrekslot van de luchtverkeersleiding en laten u weten zodra we dat hebben.`)+`\n\nOnze excuses voor het ongemak; we doen ons best om onderweg wat tijd in te halen. Dank u voor uw geduld.`,
+    de:`Meine Damen und Herren, hier spricht Ihr Kapitän. Leider haben wir unseren ursprünglichen Startslot verpasst${sr}.`+(NT?` Die Flugsicherung hat uns einen neuen Startslot um ${NT} Uhr Ortszeit zugeteilt${SDs?`; das bedeutet eine Verspätung von etwa ${SDs}`:''}.${NA?` Wir erwarten nun, gegen ${NA} Uhr Ortszeit in ${v.dest} zu landen.`:''}`:` Wir warten auf einen neuen Startslot der Flugsicherung und informieren Sie, sobald wir ihn haben.`)+`\n\nWir entschuldigen uns für die Unannehmlichkeiten und versuchen, unterwegs etwas Zeit aufzuholen. Vielen Dank für Ihre Geduld.`,
+    fr:`Mesdames et messieurs, ici votre commandant de bord. Nous avons malheureusement manqué notre créneau de départ initial${sr}.`+(NT?` Le contrôle aérien nous a attribué un nouveau créneau à ${NT}, heure locale${SDs?`, soit un retard d'environ ${SDs}`:''}.${NA?` Nous prévoyons désormais d'arriver à ${v.dest} vers ${NA}, heure locale.`:''}`:` Nous attendons un nouveau créneau de départ du contrôle aérien et vous informerons dès que nous l'aurons.`)+`\n\nNous vous prions de nous excuser pour ce désagrément et ferons de notre mieux pour rattraper du temps en vol. Merci de votre patience.`}};
+  const S={...C,...X,...Z,wel:{
+   en:`${g1} ladies and gentlemen, this is your captain${cpt?', '+cpt+',':''} speaking. On behalf of ${v.air} and the entire crew, welcome aboard flight ${v.flt} from ${v.orig} to ${v.dest}.${D?` Our flight time today will be approximately ${D}`:''}${D&&ALT?', and':ALT?' We':''}${ALT?` we will be cruising at an altitude of ${ALT} feet`:''}${D||ALT?'.':''}\n\n${wxs()}${A?` We expect to arrive at around ${A} local time.`:''}${HBs}\n\nPlease keep your seatbelt fastened whenever you are seated. Sit back, relax and enjoy the flight.`,
+   nl:`${g1} dames en heren, hier spreekt uw gezagvoerder${cpt?', '+cpt:''}. Namens ${v.air} en de hele bemanning heet ik u van harte welkom aan boord van vlucht ${v.flt} van ${v.orig} naar ${v.dest}.${D?` Onze vliegtijd bedraagt vandaag ongeveer ${D}`:''}${D&&ALT?' en':ALT?' We':''}${ALT?` we vliegen op een kruishoogte van ${ALT} voet`:''}${D||ALT?'.':''}\n\n${wxs()}${A?` We verwachten rond ${A} lokale tijd te landen.`:''}${HBs}\n\nWilt u uw veiligheidsgordel vastgemaakt houden zolang u zit. Leun achterover, ontspan en geniet van de vlucht.`,
+   de:`${g1}, meine Damen und Herren, hier spricht Ihr Kapitän${cpt?' '+cpt:''}. Im Namen von ${v.air} und der gesamten Crew begrüße ich Sie herzlich an Bord von Flug ${v.flt} von ${v.orig} nach ${v.dest}.${D?` Unsere Flugzeit beträgt heute etwa ${D}`:''}${D&&ALT?', und':ALT?' Wir':''}${ALT?` wir werden in einer Reiseflughöhe von ${ALT} Fuß fliegen`:''}${D||ALT?'.':''}\n\n${wxs()}${A?` Wir erwarten, gegen ${A} Uhr Ortszeit zu landen.`:''}${HBs}\n\nBitte lassen Sie Ihren Sicherheitsgurt geschlossen, solange Sie sitzen. Lehnen Sie sich zurück, entspannen Sie sich und genießen Sie den Flug.`,
+   fr:`${g1} mesdames et messieurs, ici votre commandant de bord${cpt?', '+cpt:''}. Au nom de ${v.air} et de tout l'équipage, je vous souhaite la bienvenue à bord du vol ${v.flt} de ${v.orig} à destination de ${v.dest}.${D?` Notre temps de vol sera aujourd'hui d'environ ${D}`:''}${D&&ALT?', et':ALT?' Nous':''}${ALT?` nous volerons à une altitude de croisière de ${ALT} pieds`:''}${D||ALT?'.':''}\n\n${wxs()}${A?` Nous prévoyons d'arriver vers ${A}, heure locale.`:''}${HBs}\n\nNous vous demandons de garder votre ceinture attachée lorsque vous êtes assis. Installez-vous confortablement et profitez du vol.`},
+  des:{
+   en:`Ladies and gentlemen, this is your captain speaking. We have just started our descent towards ${v.dest}${A?`, where we expect to land at around ${A} local time`:''}.\n\n${wxs()}${HAs}\n\nThe cabin crew will now prepare the cabin for landing. Please return to your seat, fasten your seatbelt, bring your seat back to the upright position and stow your tray table. Thank you.`,
+   nl:`Dames en heren, hier spreekt uw gezagvoerder. Wij zijn zojuist begonnen aan onze daling naar ${v.dest}${A?`, waar we rond ${A} lokale tijd verwachten te landen`:''}.\n\n${wxs()}${HAs}\n\nHet cabinepersoneel maakt de cabine nu gereed voor de landing. Wilt u terugkeren naar uw stoel, uw veiligheidsgordel vastmaken, de rugleuning rechtop zetten en het tafeltje inklappen. Dank u wel.`,
+   de:`Meine Damen und Herren, hier spricht Ihr Kapitän. Wir haben soeben mit dem Sinkflug nach ${v.dest} begonnen${A?` und werden voraussichtlich gegen ${A} Uhr Ortszeit landen`:''}.\n\n${wxs()}${HAs}\n\nDie Kabinenbesatzung bereitet nun die Kabine für die Landung vor. Bitte kehren Sie zu Ihrem Platz zurück, schließen Sie Ihren Sicherheitsgurt, stellen Sie die Rückenlehne senkrecht und klappen Sie den Tisch hoch. Vielen Dank.`,
+   fr:`Mesdames et messieurs, ici votre commandant de bord. Nous venons de commencer notre descente vers ${v.dest}${A?`, où nous prévoyons d'atterrir vers ${A}, heure locale`:''}.\n\n${wxs()}${HAs}\n\nL'équipage de cabine va maintenant préparer la cabine pour l'atterrissage. Veuillez regagner votre siège, attacher votre ceinture, redresser votre dossier et replier votre tablette. Merci.`},
+  arr:{
+   en:`${g3} ladies and gentlemen, welcome to ${v.dest}.${A?` The local time is ${A}`:''}${T!=null?`${A?' and the':' The'} temperature outside is ${T} degrees Celsius`:''}${A||T!=null?'.':''}\n\nPlease remain seated with your seatbelt fastened until the aircraft has come to a complete stop and the seatbelt signs have been switched off.\n\nOn behalf of ${v.air} and the entire crew, thank you for flying with us. We hope to welcome you on board again soon.`,
+   nl:`${g3} dames en heren, welkom in ${v.dest}.${A?` Het is hier nu ${A} lokale tijd`:''}${T!=null?`${A?' en de':' De'} buitentemperatuur is ${T} graden Celsius`:''}${A||T!=null?'.':''}\n\nWilt u blijven zitten met uw gordel vast totdat het toestel volledig tot stilstand is gekomen en de gordeltekens zijn uitgeschakeld.\n\nNamens ${v.air} en de hele bemanning bedankt voor het vliegen met ons. We hopen u snel weer aan boord te mogen verwelkomen.`,
+   de:`${g3}, meine Damen und Herren, willkommen in ${v.dest}.${A?` Die Ortszeit ist ${A} Uhr`:''}${T!=null?`${A?', die':' Die'} Außentemperatur beträgt ${T} Grad Celsius`:''}${A||T!=null?'.':''}\n\nBitte bleiben Sie angeschnallt sitzen, bis das Flugzeug seine endgültige Parkposition erreicht hat und die Anschnallzeichen erloschen sind.\n\nIm Namen von ${v.air} und der gesamten Crew bedanken wir uns, dass Sie mit uns geflogen sind. Wir hoffen, Sie bald wieder an Bord begrüßen zu dürfen.`,
+   fr:`${g3} mesdames et messieurs, bienvenue à ${v.dest}.${A?` Il est ${A}, heure locale`:''}${T!=null?`${A?', et la':' La'} température extérieure est de ${T} degrés Celsius`:''}${A||T!=null?'.':''}\n\nNous vous prions de rester assis, ceinture attachée, jusqu'à l'arrêt complet de l'appareil et l'extinction des consignes lumineuses.\n\nAu nom de ${v.air} et de tout l'équipage, merci d'avoir voyagé avec nous. Nous espérons vous retrouver bientôt à bord.`}};
+  return S[type][L].replace(/\n\n\s*\n\n/g,'\n\n').replace(/^\s+|\s+$/g,'').replace(/\n\n /g,'\n\n')}
+function spkView(d){const s=spSet(),v=spData(d),g=d.general||{},ic=(g.icao_airline||'').toUpperCase(),Ls=spLangs(ic),known=!!SPA[ic]||(s.air[ic]&&s.air[ic].l!=null);
+  const tb=(k,l)=>`<button class="btn srcb ${SPK.type==k?'on':''}" data-spt="${k}">${l}</button>`;
+  return`<div class="spw">${clkHTML()}<div class="sppa"><div><b>Cabin PA for the Fenix A320</b><span>Speak these announcements through the cabin speakers with your own microphone (MSFS add-on).</span><em>Only for the Fenix A320 series</em></div><a class="btn ext" href="https://flightsim.to/addon/120310/cabin-pa-for-the-fenix-a320" target="_blank" rel="noopener">Open on flightsim.to ↗</a></div><div class="mu">Captain announcements generated from your OFP and the destination weather. English is always included; Dutch, German and French depend on the airline.</div>
+  <div class="spf"><label>Captain name<input id="spcpt" value="${esc(v.cpt)}" placeholder="${esc(tcase((d.crew||{}).cpt||''))}"></label><label>Airline name<input id="spair" value="${esc(v.air)}"></label>
+  <label>${esc(t('Departure name ({0})',v.oi))}<input id="spo" value="${esc(v.orig)}"></label><label>${esc(t('Destination name ({0})',v.di))}<input id="spd" value="${esc(v.dest)}"></label>
+  <label>${esc(t('Departure time, local ({0})',v.oi))}<input type="time" data-spo="depT" value="${esc(SPK.o.depT||(v.dep0?spHM(v.dep0):''))}"></label><label>${esc(t('Arrival time, local ({0})',v.di))}<input type="time" data-spo="arrT" value="${esc(SPK.o.arrT||(v.arr0?spHM(v.arr0):''))}"></label></div>
+  <div class="hint" style="margin:-4px 0 10px;${v.oo==null||v.ao==null?'color:var(--am)':''}">${esc(t('From OFP: departure {0} local ({1}) · arrival {2} local ({3}). Change the times above to override them.',v.dep0?spHM(v.dep0):'–',v.oo==null?t('no time zone in OFP, UTC used'):clkTz(v.oo),v.arr0?spHM(v.arr0):'–',v.ao==null?t('no time zone in OFP, UTC used'):clkTz(v.ao)))}</div>
+  <div class="spg"><label><input type="checkbox" id="spauto" ${s.auto?'checked':''}> <span>Languages by airline</span></label>
+   <label class="dis"><input type="checkbox" checked disabled> <span class="spl">English</span></label>
+   ${['nl','de','fr'].map(l=>`<label class="${s.auto?'dis':''}"><input type="checkbox" data-spl="${l}" ${Ls.includes(l)?'checked':''} ${s.auto?'disabled':''}> <span class="spl">${SPL[l]}</span></label>`).join('')}
+   ${s.auto&&!known&&ic?`<span class="hint" style="margin:0">${esc(t('Airline {0} is not in the list: only English. Untick “Languages by airline” to choose yourself.',ic))}</span>`:''}</div>
+  <div class="srcbar">${tb('wel','Boarding')}${tb('slot','Missed slot')}${tb('dly','Departure delay')}${tb('tax','Taxi')}${tb('cru','Mid cruise')}${tb('chg','Changes (weather)')}${tb('des','Descent')}${tb('ga','Go-around')}${tb('arr','Deboarding')}<span class="sp" style="flex:1"></span><button class="btn" id="spwx">Refresh weather</button></div>
+  <div class="spx" id="spxm">${v.metar?esc((SPK.wx&&SPK.wx.icao==v.di?SPK.wx.src:'SimBrief (OFP)')+' · '+v.metar):esc(t('No METAR for {0} yet. The speech is generated without weather.',v.di))}</div>
+  ${spOpts(v)}
+  ${SPK.type=='chg'?`<div class="hint" style="margin:0 0 10px;${spChanged(v)?'color:var(--am)':''}">${esc(spChanged(v)?t('Weather change detected: {0} → {1}',spWxLbl(v.wx0),spWxLbl(v.wx)):v.wx0?t('No weather change compared with the OFP yet. Use “Refresh weather” to check again.'):t('No newer weather than the OFP yet. Use “Refresh weather” to fetch the live METAR.'))}</div>`:''}
+  ${Ls.map(L=>`<div class="spc" data-l="${L}"><h3><span class="spl">${SPL[L]}${L!='en'?' + English':''}</span><span class="sp"></span><button class="mini" data-spsay="${L}">🔊 Read aloud</button><button class="mini" data-spcp="${L}">Copy</button>${L!='en'?`<button class="mini" data-spcpe="${L}">Copy + English</button>`:''}</h3><pre class="spt" id="spt-${L}">${esc(spText(L,v,SPK.type))}</pre>${L!='en'?`<div class="spe"><span class="spl">English</span><pre class="spt" id="spe-${L}">${esc(spText('en',v,SPK.type))}</pre></div>`:''}</div>`).join('')}</div>`}
+const spWxLbl=w=>w?[SPWX[w.c]?SPWX[w.c][0]:'',w.t!=null?w.t+'°C':'',w.w>=20||w.g>=30?Math.max(w.w,w.g||0)+' kt':''].filter(Boolean).join(', '):'–';
+
+function spIce(v){const w=spMetar(info(v.oi).metar||'');if(!w||w.t==null)return'';const wet=['ra','ltra','dz','sn','sh','fg','br','ts'].includes(w.c);
+  return w.t<=0||(w.t<=3&&wet)?t('De-icing may be needed at {0}: {1}°C, {2}.',v.oi,w.t,SPWX[w.c]?SPWX[w.c][0]:''):''}
+function spOpts(v){const O=SPK.o,ty=SPK.type,num=(k,l,ph)=>`<label>${esc(t(l))}<input type="number" min="0" max="600" inputmode="numeric" data-spo="${k}" value="${esc(O[k])}" placeholder="${ph||''}"></label>`,
+  sel=(k,l,opts)=>`<label>${esc(t(l))}<select class="sel" data-spo="${k}">${opts.map(([a,b])=>`<option value="${a}" ${O[k]==a?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`,ice=spIce(v);
+  if(ty=='tax')return`<div class="spf"><label class="spck"><span>${esc(t('De-icing'))}</span><span><input type="checkbox" data-spo="deice" ${O.deice?'checked':''}> ${esc(t('Announce de-icing'))}</span></label>${num('dm','De-icing time (min)','15')}${num('tm','Taxi time (min)','optional')}${num('q','Number for departure','optional')}</div>${ice?`<div class="hint" style="margin:0 0 10px;color:var(--bl)">❄ ${esc(ice)}</div>`:''}`;
+  if(ty=='dly')return`<div class="spf">${sel('dr','Reason',[['atc','ATC slot / busy airspace'],['wx','Weather'],['tech','Technical issue'],['late','Late incoming aircraft'],['bag','Baggage loading'],['pax','Connecting passengers'],['deice','De-icing'],['fuel','Refuelling'],['gnd','Ground handling']])}${num('dmin','Delay (min)','30')}</div>${ice?`<div class="hint" style="margin:0 0 10px;color:var(--bl)">❄ ${esc(ice)}</div>`:''}`;
+  const ck=(k,l)=>`<label class="spck"><span>&nbsp;</span><span><input type="checkbox" data-spo="${k}" ${O[k]?'checked':''}> ${esc(t(l))}</span></label>`,
+    tw=(x,hot)=>x&&x.t!=null&&(hot?x.t>=28:x.t<=3),tl=(ic,x)=>ic+': '+(x&&x.t!=null?x.t+'°C':'–');
+  if(ty=='wel'){const s=tw(v.wxo,1)?'☀ '+t('Hot at {0}: tick “Hot weather”.',v.oi):tw(v.wxo,0)?'❄ '+t('Cold at {0}: tick “Cold weather”.',v.oi):'';
+    return`<div class="spf">${ck('hotD','Hot weather (departure)')}${ck('coldD','Cold weather (departure)')}</div><div class="hint" style="margin:0 0 10px">${esc(tl(v.oi,v.wxo))}${s?' · '+esc(s):''}</div>`}
+  if(ty=='des'){const s=tw(v.wx,1)?'☀ '+t('Hot at {0}: tick “Hot weather”.',v.di):tw(v.wx,0)?'❄ '+t('Cold at {0}: tick “Cold weather”.',v.di):'';
+    return`<div class="spf">${ck('hotA','Hot weather (arrival)')}${ck('coldA','Cold weather (arrival)')}</div><div class="hint" style="margin:0 0 10px">${esc(tl(v.di,v.wx))}${s?' · '+esc(s):''}</div>`}
+  if(ty=='slot')return`<div class="spf"><label>${esc(t('New slot time'))}<input type="time" data-spo="slot" value="${esc(O.slot)}"></label>${sel('su','Slot time entered in',[['utc','UTC (CTOT)'],['loc','Local time']])}${sel('sr','Reason (optional)',[['','No reason'],['boarding','Boarding took longer'],['pax','Waiting for passengers'],['bag','Baggage loading'],['gnd','Ground handling'],['tech','Technical issue'],['atc','ATC restrictions']])}</div>`;
+  if(ty=='ga')return`<div class="spf">${sel('gr','Reason',[['wx','Visibility / weather'],['wind','Wind / gusts'],['rwy','Runway not clear'],['atc','ATC instruction / traffic'],['unst','Unstable approach']])}${num('gmin','Time to landing (min)','15')}</div>`;
+  return''}
+const spHM=dt=>String(dt.getUTCHours()).padStart(2,'0')+':'+String(dt.getUTCMinutes()).padStart(2,'0');
+function spRedraw(){const m=$('#main'),y=m.scrollTop;m.innerHTML=annView();bindAnn();m.scrollTop=y}
+function spWx(d,force){const di=(d.destination||{}).icao_code;if(!di)return;if(force)delete WC[di];
+  getLive(di).then(o=>{if(o.metar){SPK.wx={icao:di,metar:o.metar,src:NN()+' · '+o.t};if(sec=='ann')spRedraw()}else if(force){const x=$('#spxm');if(x)x.textContent+=' · '+t('{0} unavailable',NN())}})}
+function bindSpk(d){const s=spSet(),ic=((d.general||{}).icao_airline||'').toUpperCase(),o=(d.origin||{}).icao_code,de=(d.destination||{}).icao_code;
+  const upd=()=>{const v=spData(d),en=spText('en',v,SPK.type);spLangs(ic).forEach(L=>{const e=$('#spt-'+L);if(e)e.textContent=spText(L,v,SPK.type);const f=$('#spe-'+L);if(f)f.textContent=en})};
+  $('#spcpt').oninput=e=>{s.cpt=e.target.value;saveS();upd()};
+  $('#spair').oninput=e=>{s.air[ic]=Object.assign(s.air[ic]||{},{name:e.target.value});saveS();upd()};
+  $('#spo').oninput=e=>{s.n[o]=e.target.value;saveS();upd()};$('#spd').oninput=e=>{s.n[de]=e.target.value;saveS();upd()};
+  $('#spauto').onchange=e=>{const cur=spLangs(ic);s.auto=e.target.checked;if(!s.auto)['nl','de','fr'].forEach(l=>s.lang[l]=cur.includes(l)?1:0);saveS();spRedraw()};
+  document.querySelectorAll('[data-spl]').forEach(c=>c.onchange=()=>{s.lang[c.dataset.spl]=c.checked?1:0;saveS();spRedraw()});
+  document.querySelectorAll('[data-spt]').forEach(b=>b.onclick=()=>{SPK.type=b.dataset.spt;spRedraw()});
+  document.querySelectorAll('[data-spcpe]').forEach(b=>b.onclick=async()=>{const L=b.dataset.spcpe,x=$('#spt-'+L).textContent+'\n\n— English —\n\n'+$('#spe-'+L).textContent;try{await navigator.clipboard.writeText(x);b.textContent=t('Copied ✓')}catch(e){}setTimeout(()=>{b.textContent=t('Copy + English')},1500)});
+  document.querySelectorAll('[data-spcp]').forEach(b=>b.onclick=async()=>{const x=$('#spt-'+b.dataset.spcp).textContent;try{await navigator.clipboard.writeText(x);b.textContent=t('Copied ✓')}catch(e){const r=document.createRange();r.selectNodeContents($('#spt-'+b.dataset.spcp));getSelection().removeAllRanges();getSelection().addRange(r)}setTimeout(()=>{b.textContent=t('Copy')},1500)});
+  document.querySelectorAll('[data-spsay]').forEach(b=>b.onclick=()=>{const S=window.speechSynthesis;if(!S)return alert(t('Read aloud is not supported in this browser.'));
+    if(S.speaking){S.cancel();return}const L=b.dataset.spsay,say=(txt,l)=>{const u=new SpeechSynthesisUtterance(txt);u.lang=SPV[l];const vs=S.getVoices().filter(x=>x.lang&&x.lang.toLowerCase().startsWith(l));if(vs.length)u.voice=vs.find(x=>x.lang==SPV[l])||vs[0];u.rate=.95;S.speak(u)};
+    say($('#spt-'+L).textContent,L);if(L!='en')say($('#spe-'+L).textContent,'en')});
+  document.querySelectorAll('[data-spo]').forEach(el=>{const f=()=>{SPK.o[el.dataset.spo]=el.type=='checkbox'?el.checked:el.value;upd()};el.oninput=f;el.onchange=f});
+  $('#spwx').onclick=()=>spWx(d,1);
+  if(!SPK.wx||SPK.wx.icao!==de)spWx(d,0)}
+
+/* ---------- Announcements page ---------- */
+function annView(msg,err){const d=O.data;
+  let h=`<h1>Announcements</h1><div class="mu">Load your latest SimBrief plan to generate the announcements.</div>
+  <div class="ofb"><input id="sid" placeholder="SimBrief Pilot ID or username" value="${esc(O.id||'')}" autocomplete="off"><button class="btn pri" id="ofetch">Fetch OFP</button><a class="btn" href="https://dispatch.simbrief.com/" target="_blank" rel="noopener">Create new OFP</a><select id="snet" class="hsel" title="Live METAR"><option value="vatsim">VATSIM</option><option value="ivao">IVAO</option></select></div>
+  <div class="hint" id="omsg" ${err?'style="color:var(--rd)"':''}>${msg?esc(msg):O.at&&d?esc(t('Last fetched: {0}',O.at)):''}</div>`;
+  if(!d)return h+`<div class="empty">${esc(t('No OFP loaded yet. Enter your SimBrief ID above and click “Fetch OFP”.'))}</div>`;
+  const g=d.general||{},o=d.origin||{},de=d.destination||{};
+  h+=`<div class="hint" style="margin-top:-4px"><b style="color:var(--tx)">${esc((g.icao_airline||'')+(g.flight_number||''))}</b> · ${esc((o.icao_code||'')+' → '+(de.icao_code||''))}</div>`;
+  return h+spkView(d)}
+function bindAnn(){const d=O.data;$('#snet').value=ST.net;
+  $('#snet').onchange=e=>{ST.net=e.target.value;saveS();WC={};SPK.wx=null;if(O.data)spWx(O.data,1)};
+  $('#sid').onchange=e=>{O.id=e.target.value.trim();saveO()};
+  const go=async()=>{const id=$('#sid').value.trim();O.id=id;saveO();const m=$('#omsg');
+    if(!id){m.style.color='var(--rd)';m.textContent=t('Enter your SimBrief Pilot ID or username first.');return}
+    m.style.color='';m.textContent=t('Fetching…');$('#ofetch').disabled=true;
+    try{await loadOfp(id);SPK.wx=null;spRedraw()}
+    catch(x){$('#main').innerHTML=annView(t('Fetch failed: {0}.',x.message)+' '+(O.data?t('Your last saved OFP remains visible.'):''),1);bindAnn()}};
+  $('#ofetch').onclick=go;$('#sid').onkeydown=e=>{if(e.key=='Enter')go()};
+  if(d)bindSpk(d)}
+
+/* ---------- logos ---------- */
+function pickLogo(n){if(!n)return;const f=$('#file');f.accept='image/*';f.multiple=false;f.value='';f.onchange=()=>{const x=f.files[0];if(!x)return;const im=new Image(),u=URL.createObjectURL(x);
+  im.onload=()=>{const k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);n.logo=c.toDataURL('image/png');URL.revokeObjectURL(u);save();render()};
+  im.onerror=()=>alert(t('Could not read this image.'));im.src=u};f.click()}
+
+/* ---------- render ---------- */
+const treeHTML=(s,p,d)=>kids(s,p).map(n=>{const f=n.type=='folder',o=S.open[n.id];
+  return`<div class="ti ${f?'f':''} ${V.id==n.id&&V.t!='folder'?'on':''} ${sel==n.id?'sel':''}" style="padding-left:${10+d*16}px" data-id="${n.id}" tabindex="0"><span class="ic">${f?(o?'▾':'▸'):'☑'}</span>${lgi(n)}<span>${esc(n.name)}</span></div>`+(f&&o?treeHTML(s,n.id,d+1):'')}).join('');
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.sec==sec));
+  document.body.classList.toggle('ofp',sec=='ann');
+  if(sec=='ann'){$('#main').innerHTML=annView();bindAnn();return}
+  const n=get(sel);
+  $('#tb').innerHTML=`<div class="cur">${n?esc(path(sel)):'No folder selected'}</div><button class="btn" id="bf">+ Folder</button><button class="btn" id="bu">Upload</button><button class="btn" id="be">Editor</button><button class="btn" id="blg" ${n?'':'disabled style="opacity:.4"'}>Logo</button>${n&&n.logo?'<button class="btn" id="bxl">× Logo</button>':''}<button class="btn dan" id="bd" ${n&&!n.lock?'':'disabled style="opacity:.4"'}>Delete</button>`;
+  $('#tree').innerHTML=treeHTML('cl',null,0)||'<div class="mu" style="padding:12px">No folders yet. Click “+ Folder”.</div>';
+  $('#bf').onclick=newFolder;$('#bu').onclick=upload;$('#bd').onclick=del;$('#blg').onclick=()=>pickLogo(n);if($('#bxl'))$('#bxl').onclick=()=>{n.logo=null;save();render()};$('#be').onclick=()=>{V={t:'edit',id:null};render()};
+  const m=$('#main');
+  if(V.t=='folder'){m.innerHTML=folderView();if($('#fl'))$('#fl').onclick=()=>pickLogo(get(sel))}
+  else if(V.t=='cl')paintCl();
+  else{m.innerHTML=editView();bindEdit()}}
+
+/* ---------- events ---------- */
+/* ---------- drag & drop (mouse, pen and touch long-press) ---------- */
+let DG=null,noClick=false;
+const isDesc=(id,anc)=>{for(let x=get(id),i=0;x&&i<30;x=get(x.parent),i++)if(x.id===anc)return true;return false};
+const okTarget=(n,id)=>{const f=get(id);return f&&f.type=='folder'&&f.sec===n.sec&&f.id!==n.id&&f.id!==n.parent&&!isDesc(f.id,n.id)};
+function dgClear(){if(!DG)return;clearTimeout(DG.timer);if(DG.ghost)DG.ghost.remove();document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));document.body.classList.remove('dragging');DG=null}
+function dgStart(){if(!DG||DG.on)return;DG.on=1;const g=document.createElement('div');g.className='ghost';g.textContent=DG.n.name;document.body.append(g);DG.ghost=g;document.body.classList.add('dragging');if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}}
+function dgTarget(x,y){document.querySelectorAll('.drop').forEach(e=>e.classList.remove('drop'));
+  const el=document.elementFromPoint(x,y);if(!el)return null;const t=el.closest('.ti[data-id],.card[data-id]');
+  if(t){if(okTarget(DG.n,t.dataset.id)){t.classList.add('drop');return t.dataset.id}return null}
+  if(DG.n.parent&&el.closest('aside')){$('#tree').classList.add('drop');return 'root'}return null}
+document.addEventListener('pointerdown',e=>{if(e.button>0||sec!='cl')return;const el=e.target.closest('.ti[data-id],.card[data-id]');if(!el)return;const n=get(el.dataset.id);if(!n||n.lock)return;
+  dgClear();DG={n,x:e.clientX,y:e.clientY,on:0,touch:e.pointerType!='mouse',tgt:null};if(DG.touch)DG.timer=setTimeout(dgStart,400)});
+document.addEventListener('pointermove',e=>{if(!DG)return;const d=Math.hypot(e.clientX-DG.x,e.clientY-DG.y);
+  if(!DG.on){if(!DG.touch&&d>6)dgStart();else if(DG.touch&&d>10){dgClear();return}else return}
+  DG.ghost.style.left=e.clientX+12+'px';DG.ghost.style.top=e.clientY+12+'px';DG.tgt=dgTarget(e.clientX,e.clientY)});
+document.addEventListener('pointerup',()=>{if(!DG)return;const on=DG.on,tg=DG.tgt,n=DG.n;dgClear();
+  if(!on)return;noClick=true;setTimeout(()=>noClick=false,50);
+  if(tg){n.parent=tg=='root'?null:tg;if(tg!='root')S.open[tg]=1;save();render()}});
+document.addEventListener('pointercancel',dgClear);
+document.addEventListener('touchmove',e=>{if(DG&&DG.on)e.preventDefault()},{passive:false});
+document.addEventListener('click',e=>{if(noClick){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('contextmenu',e=>{if(DG&&DG.on)e.preventDefault()});
+document.addEventListener('click',e=>{
+  const nb=e.target.closest('nav button');if(nb)return tab(nb.dataset.sec);
+  const sk=e.target.closest('[data-skip]'),sq=e.target.closest('[data-sp]');
+  if((sk||sq)&&V.t=='cl'){const n=get(V.id),T=parse(n.md,n.spo),i=+(sk||sq).dataset[sk?'skip':'sp'],sc=T.secs[i];
+    if(sq){n.spo=n.spo||{};n.spo[sc.name]=!sc.sp;if(!V.tab&&n.spo[sc.name]===true)V.tab=0;save();return paintCl()}
+    const c=S.checks[n.id]||(S.checks[n.id]={}),it=sc.rows.filter(r=>r.k!==undefined);
+    if(it.every(r=>c[r.k]==2))it.forEach(r=>delete c[r.k]);
+    else{if(!confirm(t('Skip this section? All open items will be marked as overridden.')))return;it.forEach(r=>{if(!c[r.k])c[r.k]=2})}
+    save();return paintCl()}
+  const t2=e.target.closest('.ti,.card[data-id]');if(t2)return open(t2.dataset.id);
+  const tb=e.target.closest('.tb2');if(tb&&V.t=='cl'){V.tab=+tb.dataset.t;return paintCl()}
+  const sb=e.target.closest('[data-si]');if(sb&&V.t=='cl'){V.si=+sb.dataset.si;paintCl();const m=$('#main');if(m)m.scrollTop=0;const on=document.querySelector('.clb.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});return}
+  const r=e.target.closest('.row');if(r&&V.t=='cl'){const c=S.checks[V.id],k=r.dataset.k,now=Date.now();
+    if(k===lastK&&now-lastT<400){c[k]=prevS==2?0:2;lastT=0}else{prevS=c[k]||0;c[k]=c[k]?0:1;lastT=now;lastK=k}save();paintCl()}});
+let lastT=0,lastK=null,prevS=0;
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('.row,.ti')){e.preventDefault();e.target.click()}});
+
+/* ---------- header: theme & language ---------- */
+function setTheme(k){ST.theme=k;saveS();document.documentElement.dataset.theme=k}
+$('#hth').value=ST.theme||'dark';$('#hth').onchange=e=>setTheme(e.target.value);
+$('#hlang').innerHTML=LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');$('#hlang').value=ST.lang;$('#hlang').onchange=e=>{ST.lang=e.target.value;saveS();location.reload()};
+{const q=new URLSearchParams(location.search).get('tab');if(q=='ann'||q=='speech'||q=='announcements')sec='ann'}
+render();
+if(ST.lang!='en')xl(document.body);
+</script>
+</body>
+</html>
