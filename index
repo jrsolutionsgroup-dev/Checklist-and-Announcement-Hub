@@ -1,6 +1,7 @@
 <!--
   ==============================================================================
-  Flight Deck Document Hub (Version 0.9.45)
+  Checklists & Announcements (Version 0.9.45)
+  A standalone companion tool derived from the Flight Deck Document Hub.
   Copyright (c) 2026 JR Solutions Group / JR Sim Solutions. All rights reserved.
 
   Legal Owner:         JR Solutions Group (Owner: Jeroen R.)
@@ -8,9 +9,11 @@
   Associated Aliases:  JR_1705, JR1705, The_FlightScene, The Flight Scene,
                        TheFlightScene (and spelling variations thereof)
 
+  This software, including its source code, design, icon, checklist content
+  and announcement texts, is the property of JR Solutions Group.
   Notice: All names and aliases listed above operate under JR Solutions Group.
   Unauthorized copying, modification, or redistribution is strictly prohibited.
-  For flight simulation use only.
+  For flight simulation use only. Not for real-world aviation use.
   ==============================================================================
 -->
 <!doctype html>
@@ -151,7 +154,7 @@ footer{flex:none;text-align:center;padding:7px;font-size:12px;color:var(--mu);ba
   <div class="hdr-r"><select id="hth" class="hsel" title="Theme"><option value="dark">Dark</option><option value="light">Light</option><option value="black">Black</option></select><select id="hlang" class="hsel" title="Language"></select></div>
 </header>
 <div id="app"><aside><div class="tb" id="tb"></div><div id="tree"></div></aside><main id="main"></main></div>
-<footer>By: JR Sim Solutions // Version 0.9.45 · Checklists &amp; Announcements</footer>
+<footer>© 2026 JR Solutions Group / JR Sim Solutions · All rights reserved · Checklists &amp; Announcements v0.9.45 · For flight simulation use only</footer>
 <input type="file" id="file" hidden>
 <script>
 /* ---------- seed checklists (Markdown format, same as the editor) ---------- */
